@@ -1,6 +1,6 @@
 # myluv4u — A Little Piece of My Heart
 
-A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, a local music chapter, a second envelope with the owner-provided proposal, and a closing birthday message. Gallery captions are temporary placeholders pending owner copy.
+A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, a local music chapter, a second envelope with the owner-provided proposal, and a closing birthday message. The ten selected gallery slides carry short, affectionate captions.
 
 ## Run locally
 
@@ -15,22 +15,40 @@ css/
   animations.css    Chapter transitions and reduced-motion behavior
 js/
   app.js            Envelope, letter, gallery, music, proposal, and closing transitions
-  navigation.js     Reserved; not used yet
   gallery.js        Phase 3 selected media, navigation, and playback controls
   music.js          Local audio playback, seeking, progress, and errors
-  proposal.js       Reserved; not used yet
 assets/
-  rain-window.svg  Custom moonlit rain-window scene used as the ambient backdrop
+  favicon.svg       myluv4u browser icon
+  rain-window.svg   Custom moonlit rain-window scene used as the ambient backdrop
   images/           Existing personal photos and videos
   audio/            Existing audio track
+_headers            Browser caching and revalidation rules for Netlify
+netlify.toml        Netlify publish-directory configuration
 ```
 
-Personal media remains in place and is served from project-relative paths. No external libraries, fonts, or media services are used.
+Personal media remains in place and is served from project-relative paths. No external libraries, fonts, or media services are used. The proposal choice stays within the current interaction: it is neither stored nor transmitted.
 
 See [ASSET_INVENTORY.md](ASSET_INVENTORY.md) for media formats, dimensions, durations, and the current gallery selection.
 
-## Deployment
+## Performance and caching
 
-The project is a static site with no build command. Netlify deployment settings and verification steps will be documented when deployment preparation is in scope.
+The song file is requested only when the visitor enters the music chapter. Gallery media loads one item at a time, and videos use metadata preloading. Netlify caches media in the browser for a day and revalidates app code on each visit; the Netlify CDN also caches static assets and invalidates them on new deploys.
+
+## Deploy on Netlify
+
+This is a static site with no build command. `netlify.toml` sets the project root (`.`) as the publish directory; `_headers` applies the cache rules.
+
+For a Git-connected site, select the repository root as the base directory, leave the build command empty, and set the publish directory to `.`. For a manual deployment, publish this project folder with a recent Netlify CLI and review a preview deploy before publishing.
+
+**Large-media deployment check:** the existing MP3 is about 60 MB and the largest video is about 12 MB. Netlify warns that files over 10 MB may fail to upload or may not work well on its CDN, so a deploy has not been attempted or verified. Keep the original files intact and verify these media files in a preview deploy before sharing the site. Browser caching improves repeat visits; it does not remove this deploy-size limitation.
+
+### After deploying
+
+- Open the deploy URL on desktop and mobile and complete the full journey.
+- Verify both proposal choices reach the same closing message.
+- Play and seek the song, and play at least one gallery video.
+- Check the browser console and network panel for missing files or failed range requests.
+- Confirm that HTML/CSS/JavaScript revalidate and media responses carry the configured cache headers.
+- Test the deploy again in Firefox as well as Chromium browsers.
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current phase, asset inventory, checks performed, and known limitations.

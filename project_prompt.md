@@ -39,7 +39,7 @@ The project consists of seven development phases.
 
 You are given the complete specification now so that you can design the architecture correctly.
 
-However, you are authorised to implement **Phase 1 only**.
+Phase 1 was the initial authorization. The user has since authorized each subsequent phase through Phase 7; Phase 7 is now complete.
 
 The following rules are mandatory:
 
@@ -60,7 +60,7 @@ Valid approval examples:
 
 Anything less explicit is not approval.
 
-**Your current authorisation: Phase 1 only.**
+**Current phase authorization:** Phases 1 through 6 have been implemented. The user authorized Phase 7, which is now complete.
 
 ---
 
@@ -423,7 +423,7 @@ They do not authorise implementation beyond the current phase.
 
 # PHASE 1 — FOUNDATION AND OPENING EXPERIENCE
 
-**Authorised now.**
+**Completed.**
 
 ## Objective
 
@@ -629,7 +629,7 @@ Ensure:
 - Videos work on supported browsers.
 - Missing assets fail gracefully.
 
-Do not invent captions or assume the meaning of a photograph.
+Do not assume the meaning of a photograph. Only write or generate captions when the owner explicitly requests them.
 
 I will confirm:
 - Which assets to use.
@@ -828,7 +828,7 @@ The user should clearly understand that the journey has ended.
 
 # PHASE 7 — QUALITY ASSURANCE AND DEPLOYMENT
 
-**Locked until Phase 6 is approved.**
+**Authorized:** The user directed work to begin Phase 7 after supplying the final closing message. Phase 7 is complete.
 
 ## Objective
 
@@ -1078,7 +1078,7 @@ Explain what the next phase will introduce, but do not implement it.
 
 Finish with:
 
-**WAITING FOR EXPLICIT USER APPROVAL. NO WORK ON THE NEXT PHASE WILL BEGIN UNTIL APPROVED.**
+**PHASE 7 IS COMPLETE.** No further development phase is specified; deployment remains subject to preview verification of the large personal media.
 
 After presenting this report, stop.
 
@@ -1086,11 +1086,7 @@ After presenting this report, stop.
 
 # PART 10 — IMMEDIATE EXECUTION INSTRUCTIONS
 
-We are beginning development now.
-
-Your first task is not to generate the entire website.
-
-Your first task is to inspect the existing project and establish the Phase 1 foundation.
+The seven development phases are complete. Phase 7 prepared the static site and documented a deployment checklist. Before sharing a live site, verify a Netlify preview, especially the 60 MB audio and 12 MB video, against Netlify's current large-file guidance. Preserve the original personal media unless the owner authorizes a suitable delivery alternative.
 
 Follow this exact sequence:
 

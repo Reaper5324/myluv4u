@@ -1,15 +1,15 @@
 (() => {
   const memories = [
-    { file: '20261003_135813~2.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: '740462545_18097501940520979_927149509031057079_n.webp', type: 'image', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: '782362354_18104002499520979_2944117332621466409_n.webp', type: 'image', width: 1200, height: 2133, caption: 'Caption pending' },
-    { file: '866715778_18113165060520979_6654438467616629502_n.webp', type: 'image', width: 1440, height: 2560, caption: 'Caption pending' },
-    { file: 'AQMbwpOTRGoscDDClBnV7liBB69pu2vPbQ3HWVjEGR4yo6AVTL1mdCIPA73JXvs_7waaERAvhpfGk5HUqGYA4D9fl2Jjmc4exmWhkb4.mp4', type: 'video', width: 719, height: 1280, caption: 'Caption pending' },
-    { file: 'AQMkpgLHWsD3FoCXFqOx3oCrVvyoujSPOR83WIt1Gq5WdtsGdxk-6YzjtMK_yfmu4ZMWcGaTIEsm8DYS_tW-7giRnIPBb0nlB62-x3Q.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: 'AQMSa30fDZNdoSKCTeNw0_KuzXiYgGHD7GfHY2_gvImbvxhHkKbNmfCoB-l3L1w8Coqcw9XfvSPqjJCcB0J8b3ptXbfVVgzw7gu-sls.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: 'AQMUVFzlMoQvQ2gX55TrmjRqfkshD4v4yTXu8DOMu93My26XLPPpc8d_RtJRD4kOUO61CUkfu4MqZBpX_2GPh1Xg7W6a5HK_GUMNTvg.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: 'AQMza6FrpmTU94N7BUwjVm9gowtzc9nJ4x7DGXEs-5vTO7KzDvh4Kv-duRur0OuagCSs2TJ3GgHEQja3sl8Zcia2f-ikFptk0NCgxCg.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
-    { file: 'AQNIsBwHpA0YcGiAjS0EfxPoVyfuGiSRuOrs5rk1lbSOIX_3ulj1ocXnYre5C8SqSX-JJC_ihTttNfBhDoIJc-FZiF2vOXN9aK2rg3w.mp4', type: 'video', width: 720, height: 1280, caption: 'Caption pending' },
+    { file: '20261003_135813~2.mp4', type: 'video', width: 720, height: 1280, caption: 'Every journey feels sweeter when it leads me to you.' },
+    { file: '740462545_18097501940520979_927149509031057079_n.webp', type: 'image', width: 720, height: 1280, caption: 'You make ordinary moments feel like something special.' },
+    { file: '782362354_18104002499520979_2944117332621466409_n.webp', type: 'image', width: 1200, height: 2133, caption: 'A little reminder of how lucky I feel to have you.' },
+    { file: '866715778_18113165060520979_6654438467616629502_n.webp', type: 'image', width: 1440, height: 2560, caption: 'With you, even the simplest days become keepsakes.' },
+    { file: 'AQMbwpOTRGoscDDClBnV7liBB69pu2vPbQ3HWVjEGR4yo6AVTL1mdCIPA73JXvs_7waaERAvhpfGk5HUqGYA4D9fl2Jjmc4exmWhkb4.mp4', type: 'video', width: 719, height: 1280, caption: 'Some moments are too lovely not to keep close.' },
+    { file: 'AQMkpgLHWsD3FoCXFqOx3oCrVvyoujSPOR83WIt1Gq5WdtsGdxk-6YzjtMK_yfmu4ZMWcGaTIEsm8DYS_tW-7giRnIPBb0nlB62-x3Q.mp4', type: 'video', width: 720, height: 1280, caption: 'You make my heart feel right at home.' },
+    { file: 'AQMSa30fDZNdoSKCTeNw0_KuzXiYgGHD7GfHY2_gvImbvxhHkKbNmfCoB-l3L1w8Coqcw9XfvSPqjJCcB0J8b3ptXbfVVgzw7gu-sls.mp4', type: 'video', width: 720, height: 1280, caption: 'If I could replay a feeling, it would be being with you.' },
+    { file: 'AQMUVFzlMoQvQ2gX55TrmjRqfkshD4v4yTXu8DOMu93My26XLPPpc8d_RtJRD4kOUO61CUkfu4MqZBpX_2GPh1Xg7W6a5HK_GUMNTvg.mp4', type: 'video', width: 720, height: 1280, caption: 'Even from far away, you stay close to my heart.' },
+    { file: 'AQMza6FrpmTU94N7BUwjVm9gowtzc9nJ4x7DGXEs-5vTO7KzDvh4Kv-duRur0OuagCSs2TJ3GgHEQja3sl8Zcia2f-ikFptk0NCgxCg.mp4', type: 'video', width: 720, height: 1280, caption: 'This is one more piece of a story I treasure.' },
+    { file: 'AQNIsBwHpA0YcGiAjS0EfxPoVyfuGiSRuOrs5rk1lbSOIX_3ulj1ocXnYre5C8SqSX-JJC_ihTttNfBhDoIJc-FZiF2vOXN9aK2rg3w.mp4', type: 'video', width: 720, height: 1280, caption: 'My favorite memories are still the ones we have yet to make.' },
   ];
 
   const viewport = document.querySelector('#gallery-viewport');

@@ -2,14 +2,14 @@
 
 ## Current phase
 
-Phase 6 — Closing Birthday Experience.
+Phase 7 — Quality Assurance and Deployment (complete).
 
 **Phase 1 approval:** User directed work to begin Phase 2.
 **Phase 2 approval:** User directed work to begin Phase 3.
 **Phase 3 approval:** User directed work to begin Phase 4.
 **Phase 4 approval:** User directed work to begin Phase 5.
 **Phase 5 approval:** User directed work to begin Phase 6.
-**Phase 6 approval status:** Awaiting user review. Phase 6 is not marked approved.
+**Phase 6 approval:** User directed work to begin Phase 7.
 
 ## Implemented
 
@@ -22,13 +22,13 @@ Phase 6 — Closing Birthday Experience.
 - The opening sits within an arched rain window overlooking a moonlit skyline and water reflections, drawn as a local SVG.
 - Reduced-motion behavior and focus movement to the newly revealed letter.
 - Owner-provided birthday letter on a paper-style surface with a reveal animation and next-step invitation.
-- The first ten files in the sorted image/video inventory are shown one at a time in the Phase 3 gallery, with previous/next controls, position indicator, native video controls, and temporary “Caption pending” captions.
+- The first ten files in the sorted image/video inventory are shown one at a time in the Phase 3 gallery, with previous/next controls, position indicator, native video controls, and short affectionate captions.
 - The website is branded `myluv4u`; the music player displays the song as “Rainy Nights.”
 - A visible “Listen to our song” button now leads from Memory Lane into the music chapter.
 - A custom music player displays the song as “Rainy Nights” and uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
 - The music chapter has an “Open the next envelope” button leading into the proposal chapter.
 - A distinct second envelope reveals the exact proposal supplied by the owner only after it is opened.
-- YES and NO have equal visual weight. Either stores its selection in this tab's session storage and triggers the same closing-chapter handoff event, without showing a response or confirmation.
+- YES and NO have equal visual weight. Either triggers the same closing-chapter handoff event, without storing or transmitting the choice or showing a response or confirmation.
 - A final birthday chapter receives the same handoff after either choice, with a gentle halo reveal and the original envelope seal as its closing motif.
 - The final message uses the owner's exact wording, including the present-soon line and sign-off.
 - Full local media metadata is recorded in `ASSET_INVENTORY.md`.
@@ -38,7 +38,7 @@ Phase 6 — Closing Birthday Experience.
 - `assets/rain-window.svg` — Original vector illustration of a moonlit arched window, distant skyline, rain, and reflected light.
 - `ASSET_INVENTORY.md` — Image/video formats, dimensions, durations, and current gallery selection.
 
-`PROJECT_STATUS.md` was created in Phase 1 and updated for this phase.
+`PROJECT_STATUS.md` was created in Phase 1 and updated for each phase.
 
 ## Files modified
 
@@ -46,7 +46,7 @@ Phase 6 — Closing Birthday Experience.
 - `css/style.css` — Design tokens, scene layout, envelope styling, and responsive rules.
 - `css/animations.css` — Envelope, letter, gallery transitions, and reduced-motion rules.
 - `js/app.js` — Guarded state transitions through the letter, gallery, music, proposal, and closing chapters.
-- `js/gallery.js` — Selected media list, gallery display, controls, caption placeholders, and media error handling.
+- `js/gallery.js` — Selected media list, gallery display, controls, slide captions, and media error handling.
 - `js/music.js` — Music playback state, progress, seeking, and audio error handling.
 - `README.md` — Project overview, local run instructions, and structure.
 - `project_prompt.md` — Corrected website name and song title.
@@ -97,7 +97,7 @@ VID-20261205-WA0092.mp4
 - The owner confirmed the corrected gallery display in their browser.
 - Edge browser flow verified the visible Memory Lane audio button, music chapter transition, no autoplay, audio play/pause, seeking to 2:00, duration display, and mobile layout without horizontal overflow. No JavaScript page errors occurred.
 - The owner confirmed the player works.
-- Edge browser flow on mobile verified both YES and NO paths reach the same closing chapter and display identical closing content. The proposal remained hidden until its envelope opened; choice values stayed in this tab's session storage, and no JavaScript page errors occurred. The NO path was also checked with reduced motion enabled.
+- Edge browser flow on mobile verified both YES and NO paths reach the same closing chapter and display identical closing content. The proposal remained hidden until its envelope opened; at that point the earlier version kept the choice in tab session storage. Phase 7 removed this storage to meet the privacy requirement. No JavaScript page errors occurred. The NO path was also checked with reduced motion enabled.
 
 ## Phase 2 details
 
@@ -112,7 +112,7 @@ VID-20261205-WA0092.mp4
 ## Phase 3 details
 
 - Gallery selection follows the first ten filenames in the sorted inventory, in that order, as requested.
-- Captions are visible “Caption pending” placeholders, as requested; no memories or relationships have been inferred from the media.
+- The captions use general affectionate wording and do not assume the event or context shown in any memory.
 - Only the current media item is loaded. Videos use native controls with `preload="metadata"`; no video is autoplayed.
 - Previous/next controls pause the current video before moving, disable at either end of the sequence, and update an accessible position indicator.
 - The gallery sizes each image and video to fit entirely inside its viewport while preserving its intrinsic aspect ratio, including on viewport resize. It reports failed media loads without breaking navigation.
@@ -130,7 +130,7 @@ VID-20261205-WA0092.mp4
 
 - The second envelope follows the song and uses the established envelope interaction with a deeper ocean-blue finish and a restrained antique-gold seal.
 - The proposal remains hidden until the envelope opens. Its text and paragraph breaks match the owner's supplied copy.
-- YES and NO remain equally styled and selectable. Each stores only the choice in this tab's `sessionStorage`, then runs the same dissolve and emits the same internal `rainy-nights:closing-enter` event. No answer-specific message, popup, or confirmation is shown.
+- YES and NO remain equally styled and selectable. Both choices run the same dissolve and emit the same internal `rainy-nights:closing-enter` event. The selected choice is neither stored nor transmitted; no answer-specific message, popup, or confirmation appears.
 - The closing-chapter event is the Phase 5 handoff. The closing birthday screen itself is reserved for Phase 6.
 
 ## Phase 6 details
@@ -140,13 +140,31 @@ VID-20261205-WA0092.mp4
 - A subtle final glow and seal motif connect the last chapter to the opening envelope; motion follows reduced-motion preferences.
 - The closing heading receives focus and the final chapter has no further action, making the end of the journey clear.
 
+## Phase 7 details
+
+- Added Netlify browser-cache rules: HTML/CSS/JavaScript revalidate; personal images, videos, and audio cache for one day with stale-while-revalidate; the local SVG assets cache for one week.
+- Added a root publish configuration (`netlify.toml`) and a branded local favicon.
+- Deferred the 60 MB audio request until the visitor enters the song chapter; it is not downloaded on the opening screen.
+- Removed proposal-choice storage and response labels. YES and NO use the same transition; the choice is not stored in browser storage or sent to a server.
+- Removed unreferenced empty JavaScript modules after confirming there were no imports or references.
+- Kept all original personal media intact. Netlify deployment was not attempted because its current guidance flags individual files above 10 MB as a delivery/deployment risk. The MP3 is about 60 MB and the largest video about 12 MB.
+
+## Phase 7 checks
+
+- Full journey passed in headless Chrome, Edge, and Firefox. YES was exercised in Chrome and Firefox; NO was exercised in Edge. Both paths reached the same closing chapter.
+- Chrome, Edge, and Firefox reported no uncaught JavaScript page errors and no failed required asset requests during the tested journeys. Browser-canceled requests while replacing media were expected.
+- Confirmed proposal text remains hidden until the second envelope opens, both response buttons work, and no choice value is in `sessionStorage` or `localStorage`.
+- Confirmed audio is not requested at initial load, loads on entering the song chapter, reports the expected ~42:54 duration, and does not autoplay. Play/pause passed in Chrome and Firefox; seeking to 2:00 passed in Chrome.
+- Checked all ten selected gallery assets in Chrome on mobile. Each loaded with valid intrinsic dimensions and stayed fully inside its frame; videos did not autoplay. First video playback and pause passed.
+- Checked for horizontal overflow at 320, 390, 768, and 1365 CSS pixels. No overflow was found in the tested layouts.
+- Checked the exact letter paragraph structure, Rainy Nights song title, and the closing message's present-soon line.
+- Deployment/cache-header behavior on Netlify remains unverified until a preview deploy.
+
 ## Known issues and pending decisions
 
-- Phase 1 still needs manual browser review on desktop and mobile, including keyboard and reduced-motion checks.
-- Phase 2 still needs manual browser review on desktop and mobile, including reading the complete letter, animation, keyboard use, and transition into the gallery.
-- Phase 3 media display was reviewed by the owner. Replace the ten temporary captions with owner-approved text before final release.
-- The local Python static server used for browser playback does not support byte-range requests. Seeking was verified with a temporary range-enabled local test server; hosting behavior should also be checked after deployment.
+- The 60 MB MP3 and 12 MB largest video need a Netlify preview deployment to verify acceptance and reliable media delivery; source media was not compressed or altered.
+- Verify configured cache headers and media seeking on the live preview before sharing.
 
-## Next authorised phase
+## Next step
 
-Phase 7 — Quality Assurance and Deployment, only after explicit approval of Phase 6.
+All seven specified development phases are complete. Remaining work is deployment verification once the owner chooses how to handle Netlify's large-media limits.

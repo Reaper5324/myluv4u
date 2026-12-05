@@ -145,17 +145,10 @@
     proposalEnvelopeStage.classList.add('is-opening');
   }
 
-  function chooseProposalResponse(event) {
+  function chooseProposalResponse() {
     if (state !== 'proposal-revealed') return;
-    const response = event.currentTarget.dataset.proposalResponse;
     state = 'closing-transitioning';
     experience.dataset.state = state;
-
-    try {
-      sessionStorage.setItem('rainy-nights-proposal-response', response);
-    } catch {
-      // The choice remains in this interaction even if browser storage is unavailable.
-    }
 
     if (reducedMotion.matches) {
       finishClosingHandoff();

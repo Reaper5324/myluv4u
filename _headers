@@ -1,0 +1,25 @@
+# Revalidate page and application code so deploy updates appear immediately.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Reuse personal media for a day, then refresh it in the background for a week.
+/assets/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/audio/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/rain-window.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+
+/assets/favicon.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800

@@ -10,6 +10,16 @@
   const status = document.querySelector('#music-status');
 
   let isSeeking = false;
+  let hasRequestedAudio = false;
+
+  function loadTrackMetadata() {
+    if (hasRequestedAudio) return;
+    hasRequestedAudio = true;
+    status.textContent = 'Loading song details…';
+    audio.preload = 'metadata';
+    audio.src = 'assets/audio/RAINY%20NIGHTS%20II.mp3';
+    audio.load();
+  }
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
@@ -119,4 +129,5 @@
   });
   seek.disabled = true;
   updatePlaybackState();
+  window.addEventListener('rainy-nights:music-enter', loadTrackMetadata, { once: true });
 })();
