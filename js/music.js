@@ -34,7 +34,7 @@
 
   function updatePlaybackState() {
     const playing = !audio.paused && !audio.ended;
-    playButton.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Rainy Nights II`);
+    playButton.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} Rainy Nights`);
     playIcon.textContent = playing ? 'Ⅱ' : '▶';
     playLabel.textContent = playing ? 'Pause' : 'Play';
     chapter.classList.toggle('is-playing', playing);
@@ -84,7 +84,7 @@
     updatePlaybackState();
   });
   audio.addEventListener('ended', () => {
-    status.textContent = 'That was Rainy Nights II';
+    status.textContent = 'That was Rainy Nights';
     updatePlaybackState();
   });
   audio.addEventListener('waiting', () => {

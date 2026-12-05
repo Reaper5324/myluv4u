@@ -18,6 +18,8 @@
   const proposalEnvelopeButton = document.querySelector('#open-proposal-envelope');
   const proposalEnvelopeFlap = proposalEnvelopeStage.querySelector('.envelope__flap');
   const proposalReveal = document.querySelector('#proposal-reveal');
+  const closingChapter = document.querySelector('#closing-chapter');
+  const closingTitle = document.querySelector('#closing-title');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let state = 'invitation';
@@ -127,7 +129,7 @@
     experience.dataset.state = state;
     proposalEnvelopeStage.classList.add('is-open');
     proposalReveal.hidden = false;
-    document.querySelector('#proposal-reveal-title').focus({ preventScroll: true });
+    document.querySelector('#proposal-copy').focus({ preventScroll: true });
   }
 
   function openProposalEnvelope() {
@@ -141,6 +143,41 @@
       return;
     }
     proposalEnvelopeStage.classList.add('is-opening');
+  }
+
+  function chooseProposalResponse(event) {
+    if (state !== 'proposal-revealed') return;
+    const response = event.currentTarget.dataset.proposalResponse;
+    state = 'closing-transitioning';
+    experience.dataset.state = state;
+
+    try {
+      sessionStorage.setItem('rainy-nights-proposal-response', response);
+    } catch {
+      // The choice remains in this interaction even if browser storage is unavailable.
+    }
+
+    if (reducedMotion.matches) {
+      finishClosingHandoff();
+      return;
+    }
+    proposalChapter.classList.add('is-leaving');
+  }
+
+  function finishClosingHandoff() {
+    if (state !== 'closing-transitioning') return;
+    state = 'closing';
+    experience.dataset.state = state;
+    proposalChapter.hidden = true;
+    window.dispatchEvent(new Event('rainy-nights:closing-enter'));
+  }
+
+  function revealClosingChapter() {
+    if (state !== 'closing') return;
+    closingChapter.hidden = false;
+    closingChapter.classList.add('is-entering');
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    closingTitle.focus({ preventScroll: true });
   }
 
   envelopeFlap.addEventListener('animationend', (event) => {
@@ -179,4 +216,12 @@
   window.addEventListener('rainy-nights:music-enter', enterMusicChapter);
   proposalEntry.addEventListener('click', enterProposalChapter);
   proposalEnvelopeButton.addEventListener('click', openProposalEnvelope);
+  proposalReveal.querySelectorAll('.proposal-choice').forEach((choice) => {
+    choice.addEventListener('click', chooseProposalResponse);
+  });
+  proposalChapter.addEventListener('animationend', (event) => {
+    if (event.target !== proposalChapter || event.animationName !== 'chapter-dissolve') return;
+    finishClosingHandoff();
+  });
+  window.addEventListener('rainy-nights:closing-enter', revealClosingChapter);
 })();

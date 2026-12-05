@@ -8,7 +8,8 @@
 .opening.is-leaving,
 .letter-chapter.is-leaving,
 .memories-gallery.is-leaving,
-.music-chapter.is-leaving { pointer-events: none; animation: chapter-dissolve 680ms cubic-bezier(.3, 0, .6, 1) both; }
+.music-chapter.is-leaving,
+.proposal-chapter.is-leaving { pointer-events: none; animation: chapter-dissolve 680ms cubic-bezier(.3, 0, .6, 1) both; }
 .letter-chapter.is-entering .letter-heading { animation: chapter-title-arrive 900ms cubic-bezier(.2, .72, .2, 1) both; }
 .letter-chapter.is-entering .letter-paper { animation: letter-arrive 1350ms cubic-bezier(.2, .72, .2, 1) 160ms both; }
 .letter-chapter.is-entering .letter-next-intro,
@@ -26,6 +27,9 @@
 .proposal-chapter.is-entering .proposal-title { animation: chapter-title-arrive 850ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
 .proposal-chapter.is-entering .proposal-intro,
 .proposal-chapter.is-entering .proposal-envelope-stage { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 260ms both; }
+.closing-chapter.is-entering .closing-light { animation: closing-light-arrive 1450ms cubic-bezier(.2, .72, .2, 1) both; }
+.closing-chapter.is-entering .closing-title { animation: chapter-title-arrive 1050ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
+.closing-chapter.is-entering .closing-message { animation: reveal-in 1150ms cubic-bezier(.2, .72, .2, 1) 420ms both; }
 .proposal-envelope-stage.is-opening .envelope__flap { animation: flap-open 1050ms cubic-bezier(.2, .7, .2, 1) forwards; }
 .proposal-envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
 .proposal-envelope-stage.is-opening .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
@@ -79,6 +83,11 @@
 @keyframes music-halo {
   from { box-shadow: 0 0 36px rgb(145 184 216 / 10%), inset 0 0 26px rgb(145 184 216 / 6%); transform: translateX(-50%) scale(.96); }
   to { box-shadow: 0 0 55px rgb(145 184 216 / 22%), inset 0 0 45px rgb(145 184 216 / 13%); transform: translateX(-50%) scale(1.035); }
+}
+
+@keyframes closing-light-arrive {
+  from { opacity: 0; filter: blur(9px); transform: scale(.78); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

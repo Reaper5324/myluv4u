@@ -1,7 +1,9 @@
-# RAINY NIGHTS
+# MYLUV4U
 ## MASTER PRODUCT SPECIFICATION & PHASE-GATED DEVELOPMENT INSTRUCTIONS
 
-**Project:** Rainy Nights — A Little Piece of My Heart  
+- **Website name:** myluv4u
+- **Project title:** myluv4u — A Little Piece of My Heart
+- **Song:** Rainy Nights
 **Recipient:** Temoso Pule  
 **Occasion:** Birthday — 09 December 2026  
 **Project type:** Interactive, cinematic, multi-chapter romantic birthday website  

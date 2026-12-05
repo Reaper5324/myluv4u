@@ -9,6 +9,7 @@ Paths are project-relative. These details were read from local image headers and
 | `assets/audio/RAINY NIGHTS II.mp3` | MP3 | 63,167,075 bytes | RAINY NIGHTS II | 42:53.8 |
 
 The duration was read from the browser's audio metadata. The original file is used directly and has not been modified.
+The embedded tag and filename say `RAINY NIGHTS II`; the owner identifies the song as `Rainy Nights`, which is the title shown in the website player.
 
 | # | File | Type | Dimensions | Duration | Gallery caption |
 |---:|---|---|---:|---:|---|

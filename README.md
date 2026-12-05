@@ -1,6 +1,6 @@
-# Rainy Nights — A Little Piece of My Heart
+# myluv4u — A Little Piece of My Heart
 
-A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, and a local music chapter. Gallery captions are temporary placeholders pending owner copy.
+A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, a local music chapter, a second envelope with the owner-provided proposal, and a closing birthday message. Gallery captions are temporary placeholders pending owner copy.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ css/
   style.css         Shared design tokens, layout, envelope, and responsive styling
   animations.css    Chapter transitions and reduced-motion behavior
 js/
-  app.js            Envelope, letter, gallery, and music chapter transitions
+  app.js            Envelope, letter, gallery, music, proposal, and closing transitions
   navigation.js     Reserved; not used yet
   gallery.js        Phase 3 selected media, navigation, and playback controls
   music.js          Local audio playback, seeking, progress, and errors

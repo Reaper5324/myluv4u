@@ -2,12 +2,14 @@
 
 ## Current phase
 
-Phase 4 — Rainy Nights Music Experience.
+Phase 6 — Closing Birthday Experience.
 
 **Phase 1 approval:** User directed work to begin Phase 2.
 **Phase 2 approval:** User directed work to begin Phase 3.
 **Phase 3 approval:** User directed work to begin Phase 4.
-**Phase 4 approval status:** Awaiting user review. Phase 4 is not marked approved.
+**Phase 4 approval:** User directed work to begin Phase 5.
+**Phase 5 approval:** User directed work to begin Phase 6.
+**Phase 6 approval status:** Awaiting user review. Phase 6 is not marked approved.
 
 ## Implemented
 
@@ -21,11 +23,15 @@ Phase 4 — Rainy Nights Music Experience.
 - Reduced-motion behavior and focus movement to the newly revealed letter.
 - Owner-provided birthday letter on a paper-style surface with a reveal animation and next-step invitation.
 - The first ten files in the sorted image/video inventory are shown one at a time in the Phase 3 gallery, with previous/next controls, position indicator, native video controls, and temporary “Caption pending” captions.
+- The website is branded `myluv4u`; the music player displays the song as “Rainy Nights.”
 - A visible “Listen to our song” button now leads from Memory Lane into the music chapter.
-- A custom rainy-night music player uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
+- A custom music player displays the song as “Rainy Nights” and uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
+- The music chapter has an “Open the next envelope” button leading into the proposal chapter.
+- A distinct second envelope reveals the exact proposal supplied by the owner only after it is opened.
+- YES and NO have equal visual weight. Either stores its selection in this tab's session storage and triggers the same closing-chapter handoff event, without showing a response or confirmation.
+- A final birthday chapter receives the same handoff after either choice, with a gentle halo reveal and the original envelope seal as its closing motif.
+- The final message uses the owner's exact wording, including the present-soon line and sign-off.
 - Full local media metadata is recorded in `ASSET_INVENTORY.md`.
-
-The proposal and closing chapter have not been implemented.
 
 ## Files created
 
@@ -36,13 +42,14 @@ The proposal and closing chapter have not been implemented.
 
 ## Files modified
 
-- `index.html` — Sequential opening, letter, gallery, and local scene markup.
+- `index.html` — Sequential chapters, corrected website branding and song title.
 - `css/style.css` — Design tokens, scene layout, envelope styling, and responsive rules.
 - `css/animations.css` — Envelope, letter, gallery transitions, and reduced-motion rules.
-- `js/app.js` — Guarded state transitions from envelope through the letter, gallery, and music chapter.
+- `js/app.js` — Guarded state transitions through the letter, gallery, music, proposal, and closing chapters.
 - `js/gallery.js` — Selected media list, gallery display, controls, caption placeholders, and media error handling.
 - `js/music.js` — Music playback state, progress, seeking, and audio error handling.
 - `README.md` — Project overview, local run instructions, and structure.
+- `project_prompt.md` — Corrected website name and song title.
 
 ## Asset inventory
 
@@ -50,7 +57,7 @@ Existing personal media was not modified; the selected local files are served di
 
 - `assets/images/`: 22 files — 18 MP4 videos, 3 WebP images, and 1 JPEG image. Filenames are listed below; local dimensions and video durations are documented in `ASSET_INVENTORY.md`.
 - `assets/audio/RAINY NIGHTS II.mp3`: 1 MP3 file, 63,167,075 bytes.
-- MP3 title and album tags are both “RAINY NIGHTS II.” Edge reports a duration of 42:53.8; no audio conversion or edits were made.
+- The MP3 filename and embedded tags say “RAINY NIGHTS II”; the owner-facing song title is “Rainy Nights.” Edge reports a duration of 42:53.8; no audio conversion or edits were made.
 - The existing structure is `assets/images/` and `assets/audio/`; paths in later phases must use those directories.
 
 Image and video filenames:
@@ -90,6 +97,7 @@ VID-20261205-WA0092.mp4
 - The owner confirmed the corrected gallery display in their browser.
 - Edge browser flow verified the visible Memory Lane audio button, music chapter transition, no autoplay, audio play/pause, seeking to 2:00, duration display, and mobile layout without horizontal overflow. No JavaScript page errors occurred.
 - The owner confirmed the player works.
+- Edge browser flow on mobile verified both YES and NO paths reach the same closing chapter and display identical closing content. The proposal remained hidden until its envelope opened; choice values stayed in this tab's session storage, and no JavaScript page errors occurred. The NO path was also checked with reduced motion enabled.
 
 ## Phase 2 details
 
@@ -118,6 +126,20 @@ VID-20261205-WA0092.mp4
 - The “Listen to our song” button is visible in Memory Lane throughout the gallery and fits on the initial mobile gallery view.
 - Playback remains paused until the listener starts it. The player reads the browser's duration metadata and reports load/playback errors with a recovery hint.
 
+## Phase 5 details
+
+- The second envelope follows the song and uses the established envelope interaction with a deeper ocean-blue finish and a restrained antique-gold seal.
+- The proposal remains hidden until the envelope opens. Its text and paragraph breaks match the owner's supplied copy.
+- YES and NO remain equally styled and selectable. Each stores only the choice in this tab's `sessionStorage`, then runs the same dissolve and emits the same internal `rainy-nights:closing-enter` event. No answer-specific message, popup, or confirmation is shown.
+- The closing-chapter event is the Phase 5 handoff. The closing birthday screen itself is reserved for Phase 6.
+
+## Phase 6 details
+
+- The closing screen follows either proposal response, using the same title, message, and sign-off regardless of the saved choice.
+- The owner's exact closing copy includes a birthday wish, the present-arriving-soon line, and a warm sign-off.
+- A subtle final glow and seal motif connect the last chapter to the opening envelope; motion follows reduced-motion preferences.
+- The closing heading receives focus and the final chapter has no further action, making the end of the journey clear.
+
 ## Known issues and pending decisions
 
 - Phase 1 still needs manual browser review on desktop and mobile, including keyboard and reduced-motion checks.
@@ -127,4 +149,4 @@ VID-20261205-WA0092.mp4
 
 ## Next authorised phase
 
-Phase 5 — Second Envelope and Marriage Proposal, only after explicit approval of Phase 4.
+Phase 7 — Quality Assurance and Deployment, only after explicit approval of Phase 6.
