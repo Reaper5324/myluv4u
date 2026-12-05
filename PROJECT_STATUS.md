@@ -2,42 +2,55 @@
 
 ## Current phase
 
-Phase 2 — The Birthday Letter.
+Phase 4 — Rainy Nights Music Experience.
 
 **Phase 1 approval:** User directed work to begin Phase 2.
-**Phase 2 approval status:** Awaiting user review. Phase 2 is not marked approved.
+**Phase 2 approval:** User directed work to begin Phase 3.
+**Phase 3 approval:** User directed work to begin Phase 4.
+**Phase 4 approval status:** Awaiting user review. Phase 4 is not marked approved.
 
 ## Implemented
 
-- Shared blue palette, responsive layout, ornamental hero frame, glass chapter marker, ambient starlight, and luminous envelope treatment.
+- Shared blue palette and responsive layout, with a custom moonlit observatory window scene behind the opening and letter.
 - Rainy-night opening scene addressed to Temoso.
 - CSS envelope illustration with an animated opening flap.
 - Mouse, touch, and keyboard activation through a native button.
-- Temporary Phase 1 introduction and checkpoint leading into the birthday letter.
-- Reduced-motion behavior and focus handling for the revealed content.
+- Opening the envelope now leads directly to the full birthday letter, with no extra intro or continue action.
+- Ambient light swell, envelope bloom, and a single soft dissolve connect the envelope to the letter.
+- The opening sits within an arched rain window overlooking a moonlit skyline and water reflections, drawn as a local SVG.
+- Reduced-motion behavior and focus movement to the newly revealed letter.
 - Owner-provided birthday letter on a paper-style surface with a reveal animation and next-step invitation.
-- A Phase 3 boundary screen after the memory-lane invitation; no gallery or memory content.
+- The first ten files in the sorted image/video inventory are shown one at a time in the Phase 3 gallery, with previous/next controls, position indicator, native video controls, and temporary “Caption pending” captions.
+- A visible “Listen to our song” button now leads from Memory Lane into the music chapter.
+- A custom rainy-night music player uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
+- Full local media metadata is recorded in `ASSET_INVENTORY.md`.
 
-The music player, proposal, and closing chapter have not been implemented.
+The proposal and closing chapter have not been implemented.
 
 ## Files created
 
-No new implementation files were created during Phase 2. `PROJECT_STATUS.md` was created in Phase 1 and updated for this phase.
+- `assets/rain-window.svg` — Original vector illustration of a moonlit arched window, distant skyline, rain, and reflected light.
+- `ASSET_INVENTORY.md` — Image/video formats, dimensions, durations, and current gallery selection.
+
+`PROJECT_STATUS.md` was created in Phase 1 and updated for this phase.
 
 ## Files modified
 
-- `index.html` — Sequential opening, letter, and transition boundary markup.
-- `css/style.css` — Design tokens, layout, envelope styling, and responsive rules.
-- `css/animations.css` — Envelope/reveal transitions and reduced-motion rules.
-- `js/app.js` — Guarded state transitions from envelope through the letter and its next-step boundary.
+- `index.html` — Sequential opening, letter, gallery, and local scene markup.
+- `css/style.css` — Design tokens, scene layout, envelope styling, and responsive rules.
+- `css/animations.css` — Envelope, letter, gallery transitions, and reduced-motion rules.
+- `js/app.js` — Guarded state transitions from envelope through the letter, gallery, and music chapter.
+- `js/gallery.js` — Selected media list, gallery display, controls, caption placeholders, and media error handling.
+- `js/music.js` — Music playback state, progress, seeking, and audio error handling.
 - `README.md` — Project overview, local run instructions, and structure.
 
 ## Asset inventory
 
-Assets were inspected in place and not modified. Phase 1 and Phase 2 do not use personal media.
+Existing personal media was not modified; the selected local files are served directly in the gallery. The custom scene illustration is `assets/rain-window.svg`.
 
-- `assets/images/`: 22 files — 18 MP4 videos, 3 WebP images, and 1 JPEG image. Filenames are listed below. Image dimensions and video codec/dimensions were not available from the installed command-line tools during this pass.
+- `assets/images/`: 22 files — 18 MP4 videos, 3 WebP images, and 1 JPEG image. Filenames are listed below; local dimensions and video durations are documented in `ASSET_INVENTORY.md`.
 - `assets/audio/RAINY NIGHTS II.mp3`: 1 MP3 file, 63,167,075 bytes.
+- MP3 title and album tags are both “RAINY NIGHTS II.” Edge reports a duration of 42:53.8; no audio conversion or edits were made.
 - The existing structure is `assets/images/` and `assets/audio/`; paths in later phases must use those directories.
 
 Image and video filenames:
@@ -72,22 +85,46 @@ VID-20261205-WA0092.mp4
 - Inspected project files and confirmed the original HTML, CSS, and JavaScript files were empty before implementation.
 - Confirmed the HTML references the existing CSS and JS paths, and those files now exist.
 - Reviewed interaction state guards, native-button keyboard semantics, focus movement, viewport sizing, overflow handling, and reduced-motion CSS.
-- Phase 2 static checks passed: all referenced local code files exist, 15 HTML IDs are unique, the supplied letter and required invitation are present, and the letter and Phase 3 boundary are hidden on initial load.
+- After the Phase 3 update, static checks passed: all 19 HTML IDs are unique, local code/media paths exist, all 22 asset filenames match the inventory, the first ten gallery media paths match the user's selection, the SVG parses as XML, CSS braces balance, and the videos are not configured to autoplay.
 - `git diff --check` completed without whitespace errors.
-- Manual browser testing, animation playback, console inspection, and mobile/desktop viewport testing were not available in this environment. JavaScript execution has not been verified in a browser.
+- The owner confirmed the corrected gallery display in their browser.
+- Edge browser flow verified the visible Memory Lane audio button, music chapter transition, no autoplay, audio play/pause, seeking to 2:00, duration display, and mobile layout without horizontal overflow. No JavaScript page errors occurred.
+- The owner confirmed the player works.
 
 ## Phase 2 details
 
 - The letter uses the exact wording and paragraph breaks supplied by the owner.
-- The required “Click here to take a trip down memory lane.” button leads to a Phase 3 boundary screen.
+- The required “Click here to take a trip down memory lane.” button enters the Phase 3 gallery.
+- Opening the envelope transitions directly to the letter; no intermediate intro or button step remains.
+- The envelope-to-letter handoff uses a light bloom, scene dissolve, and paper reveal. Motion is reduced for `prefers-reduced-motion`.
+- The opening and letter now sit in a custom arched observatory scene with a crescent moon, rain-streaked glass, distant skyline, and reflected water. The art is local SVG and does not rely on external media.
+- The added font hierarchy uses system serif and sans-serif families; no third-party font or UI dependency was introduced.
 - Letter readability, animation, focus movement, and the next-step transition still need manual browser verification.
+
+## Phase 3 details
+
+- Gallery selection follows the first ten filenames in the sorted inventory, in that order, as requested.
+- Captions are visible “Caption pending” placeholders, as requested; no memories or relationships have been inferred from the media.
+- Only the current media item is loaded. Videos use native controls with `preload="metadata"`; no video is autoplayed.
+- Previous/next controls pause the current video before moving, disable at either end of the sequence, and update an accessible position indicator.
+- The gallery sizes each image and video to fit entirely inside its viewport while preserving its intrinsic aspect ratio, including on viewport resize. It reports failed media loads without breaking navigation.
+- The owner confirmed the corrected full-frame gallery display.
+
+## Phase 4 details
+
+- The music chapter follows the gallery and uses the existing local MP3.
+- The track surface shows the audio title, playback status, elapsed time, duration, an accessible seek slider, play/pause, and a user-initiated download link.
+- A low-motion moon-and-water soundscape illustration responds gently during playback; reduced-motion preferences are respected.
+- The “Listen to our song” button is visible in Memory Lane throughout the gallery and fits on the initial mobile gallery view.
+- Playback remains paused until the listener starts it. The player reads the browser's duration metadata and reports load/playback errors with a recovery hint.
 
 ## Known issues and pending decisions
 
 - Phase 1 still needs manual browser review on desktop and mobile, including keyboard and reduced-motion checks.
-- Phase 2 still needs manual browser review on desktop and mobile, including reading the complete letter, animation, keyboard use, and the next-step boundary.
-- Personal media has not yet been identified or mapped to memories; no assumptions have been made about its content.
+- Phase 2 still needs manual browser review on desktop and mobile, including reading the complete letter, animation, keyboard use, and transition into the gallery.
+- Phase 3 media display was reviewed by the owner. Replace the ten temporary captions with owner-approved text before final release.
+- The local Python static server used for browser playback does not support byte-range requests. Seeking was verified with a temporary range-enabled local test server; hosting behavior should also be checked after deployment.
 
 ## Next authorised phase
 
-Phase 3 — Cinematic Memories Gallery, only after explicit approval of Phase 2. The owner must confirm which media files to use, their order, and captions before gallery content is added.
+Phase 5 — Second Envelope and Marriage Proposal, only after explicit approval of Phase 4.

@@ -9,23 +9,13 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
     <script src="js/app.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/music.js" defer></script>
   </head>
   <body>
     <main class="experience" id="experience" data-state="invitation">
       <div class="night-sky" aria-hidden="true">
-        <span class="glow glow--one"></span>
-        <span class="glow glow--two"></span>
-        <span class="rain rain--one"></span>
-        <span class="rain rain--two"></span>
-        <span class="rain rain--three"></span>
-        <span class="rain rain--four"></span>
-        <span class="rain rain--five"></span>
-        <span class="rain rain--six"></span>
-        <span class="star star--one"></span>
-        <span class="star star--two"></span>
-        <span class="star star--three"></span>
-        <span class="star star--four"></span>
-        <span class="star star--five"></span>
+        <img class="world-scenery" src="assets/rain-window.svg" alt="">
       </div>
 
       <header class="masthead" aria-label="Rainy Nights">
@@ -35,12 +25,11 @@
 
       <section class="opening" aria-labelledby="opening-title">
         <div class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 01 <span class="chapter-marker__divider" aria-hidden="true">/</span> The invitation</div>
-        <p class="eyebrow"><span class="eyebrow__line"></span> A little birthday experience <span class="eyebrow__line"></span></p>
-        <h1 id="opening-title">For you, <em>Temoso.</em></h1>
+        <h1 id="opening-title">For you, Temoso.</h1>
         <p class="opening__intro">A quiet little moment, made just for you.</p>
 
         <div class="envelope-stage" id="envelope-stage">
-          <button class="envelope" id="open-envelope" type="button" aria-label="Open your birthday invitation" aria-expanded="false" aria-controls="invitation-reveal">
+          <button class="envelope" id="open-envelope" type="button" aria-label="Open your birthday invitation" aria-expanded="false" aria-controls="birthday-letter">
             <span class="envelope__shadow" aria-hidden="true"></span>
             <span class="envelope__paper" aria-hidden="true"><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span></span>
             <span class="envelope__body" aria-hidden="true"></span>
@@ -55,26 +44,12 @@
 
         <p class="open-prompt" id="open-prompt"><span class="open-prompt__sparkle" aria-hidden="true">✦</span> Click here to begin <span class="open-prompt__sparkle" aria-hidden="true">✦</span></p>
 
-        <div class="reveal" id="invitation-reveal" aria-live="polite" aria-atomic="true" hidden>
-          <p class="reveal__label">A temporary introduction</p>
-          <p class="reveal__message">A little birthday journey is waiting for you.</p>
-          <button class="continue-button" id="continue-button" type="button">Continue <span aria-hidden="true">→</span></button>
-        </div>
-
-        <div class="checkpoint" id="phase-checkpoint" aria-live="polite" hidden>
-          <span class="checkpoint__star" aria-hidden="true">✦</span>
-          <p class="checkpoint__title" tabindex="-1">The next chapter awaits.</p>
-          <p class="checkpoint__copy">A letter is waiting for you.</p>
-          <button class="continue-button" id="letter-entry" type="button">Continue to your letter <span aria-hidden="true">→</span></button>
-        </div>
       </section>
 
       <section class="letter-chapter" id="birthday-letter" aria-labelledby="letter-title" hidden>
         <div class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 02 <span class="chapter-marker__divider" aria-hidden="true">/</span> A letter for you</div>
-        <p class="eyebrow"><span class="eyebrow__line"></span> Written for your day <span class="eyebrow__line"></span></p>
-        <h2 class="letter-heading" id="letter-title" tabindex="-1">A little piece of <em>my heart.</em></h2>
+        <h2 class="letter-heading" id="letter-title" tabindex="-1">A little piece of my heart.</h2>
         <article class="letter-paper" aria-label="Birthday letter">
-          <div class="letter-paper__ornament" aria-hidden="true"><span>✦</span></div>
           <p class="letter-paper__date">09 December 2026</p>
           <p class="letter-paper__title">To My Favourite Person ❤️</p>
           <div class="letter-copy" id="letter-copy">
@@ -95,11 +70,85 @@
         <button class="continue-button letter-next" id="memories-entry" type="button">Click here to take a trip down memory lane. <span aria-hidden="true">→</span></button>
       </section>
 
-      <section class="memories-gate" id="memories-gate" aria-labelledby="memories-gate-title" hidden>
-        <span class="checkpoint__star" aria-hidden="true">✦</span>
+      <section class="memories-gallery" id="memories-gallery" aria-labelledby="memories-title" hidden>
         <p class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 03 <span class="chapter-marker__divider" aria-hidden="true">/</span> Memory lane</p>
-        <h2 class="memories-gate__title" id="memories-gate-title" tabindex="-1">A trip down memory lane awaits.</h2>
-        <p class="checkpoint__copy">The next page is still being prepared.</p>
+        <h2 class="memories-title" id="memories-title" tabindex="-1">Take a trip down memory lane.</h2>
+        <p class="gallery-intro">One memory at a time.</p>
+        <figure class="gallery-frame" id="gallery-frame">
+          <div class="gallery-viewport" id="gallery-viewport"></div>
+          <figcaption class="gallery-caption" id="gallery-caption" aria-live="polite">Caption pending</figcaption>
+        </figure>
+        <div class="gallery-controls">
+          <button class="gallery-control" id="previous-memory" type="button" aria-label="Previous memory" disabled><span aria-hidden="true">←</span><span>Previous</span></button>
+          <p class="gallery-position" id="gallery-position" aria-live="polite" aria-atomic="true" aria-label="Memory 1 of 10"><span id="gallery-current">01</span> <span aria-hidden="true">/ <span id="gallery-total">10</span></span></p>
+          <button class="gallery-control" id="next-memory" type="button" aria-label="Next memory" disabled><span>Next</span><span aria-hidden="true">→</span></button>
+        </div>
+        <button class="continue-button music-entry" id="music-entry" type="button" disabled>Listen to our song <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="music-chapter" id="music-chapter" aria-labelledby="music-title" hidden>
+        <p class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 04 <span class="chapter-marker__divider" aria-hidden="true">/</span> A song for the night</p>
+        <h2 class="music-title" id="music-title" tabindex="-1">A little music, just for us.</h2>
+        <p class="music-intro">Stay here for a while. Let the night take its time.</p>
+
+        <div class="music-player" id="music-player">
+          <div class="music-art" aria-hidden="true">
+            <div class="music-art__halo"></div>
+            <div class="music-art__moon"></div>
+            <div class="music-art__water"></div>
+            <div class="music-wave" id="music-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="music-track">
+            <p class="music-track__eyebrow">A song to keep you company</p>
+            <h3 class="music-track__title">Rainy Nights II</h3>
+            <audio id="rainy-nights-audio" preload="metadata" src="assets/audio/RAINY%20NIGHTS%20II.mp3"></audio>
+            <p class="music-status" id="music-status" role="status" aria-live="polite">Preparing your song…</p>
+
+            <div class="music-timeline">
+              <label class="visually-hidden" for="music-seek">Seek through Rainy Nights II</label>
+              <input id="music-seek" class="music-seek" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="0:00 of loading">
+              <div class="music-times"><span id="music-current-time">0:00</span><span id="music-duration">--:--</span></div>
+            </div>
+
+            <div class="music-actions">
+              <button class="music-play" id="music-play" type="button" aria-label="Play Rainy Nights II" disabled>
+                <span class="music-play__icon" id="music-play-icon" aria-hidden="true">▶</span>
+                <span id="music-play-label">Play</span>
+              </button>
+              <a class="music-download" href="assets/audio/RAINY%20NIGHTS%20II.mp3" download="Rainy Nights II.mp3">Download song <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="music-next-intro">When you feel ready, there is one more envelope.</p>
+        <button class="continue-button proposal-entry" id="proposal-entry" type="button">Open the next envelope <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="proposal-chapter" id="proposal-chapter" aria-labelledby="proposal-title" hidden>
+        <p class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 05 <span class="chapter-marker__divider" aria-hidden="true">/</span> A question for you</p>
+        <h2 class="proposal-title" id="proposal-title" tabindex="-1">One more thing, from my heart.</h2>
+        <p class="proposal-intro">Take your time. Open this when you feel ready.</p>
+
+        <div class="proposal-envelope-stage" id="proposal-envelope-stage">
+          <button class="envelope envelope--proposal" id="open-proposal-envelope" type="button" aria-label="Open the second envelope" aria-expanded="false" aria-controls="proposal-reveal">
+            <span class="envelope__shadow" aria-hidden="true"></span>
+            <span class="envelope__paper" aria-hidden="true"><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span></span>
+            <span class="envelope__body" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--left" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--right" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--bottom" aria-hidden="true"></span>
+            <span class="envelope__flap" aria-hidden="true"></span>
+            <span class="envelope__seal" aria-hidden="true"><span>♥</span></span>
+            <span class="envelope__hint" aria-hidden="true">Open me</span>
+          </button>
+        </div>
+
+        <article class="proposal-reveal" id="proposal-reveal" aria-labelledby="proposal-reveal-title" hidden>
+          <h3 class="proposal-reveal__title" id="proposal-reveal-title">A question, meant just for you.</h3>
+          <p class="proposal-copy" id="proposal-copy">Proposal wording pending.</p>
+          <p class="proposal-content-note">The proposal wording and the response shown after “No” are waiting for your exact copy.</p>
+        </article>
       </section>
 
       <footer class="footer-note"><span class="footer-note__dot" aria-hidden="true"></span> Made with love, for your birthday <span class="footer-note__dot" aria-hidden="true"></span></footer>

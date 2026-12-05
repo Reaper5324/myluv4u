@@ -1,28 +1,39 @@
-.envelope-stage.is-opening .envelope__flap { animation: flap-open 900ms cubic-bezier(.2, .7, .2, 1) forwards; }
+.envelope-stage.is-opening .envelope__flap { animation: flap-open 1050ms cubic-bezier(.2, .7, .2, 1) forwards; }
 .envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
 .envelope-stage.is-opening .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
 .envelope-stage.is-opening .envelope__shadow { transform: scale(.94); opacity: .72; }
 .envelope-stage.is-open .envelope__flap { transform: rotateX(180deg); opacity: 0; }
 .envelope-stage.is-open .envelope__paper { transform: translateY(-48%); }
 .envelope-stage.is-open .envelope__seal { opacity: 0; }
-.experience[data-state='checkpoint'] .opening__intro,
-.experience[data-state='checkpoint'] .envelope-stage,
-.experience[data-state='checkpoint'] .open-prompt,
-.experience[data-state='checkpoint'] .reveal { display: none; }
-.letter-chapter.is-entering .letter-heading { animation: chapter-title-arrive 700ms cubic-bezier(.2, .72, .2, 1) both; }
-.letter-chapter.is-entering .letter-paper { animation: letter-arrive 1100ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.opening.is-leaving,
+.letter-chapter.is-leaving,
+.memories-gallery.is-leaving,
+.music-chapter.is-leaving { pointer-events: none; animation: chapter-dissolve 680ms cubic-bezier(.3, 0, .6, 1) both; }
+.letter-chapter.is-entering .letter-heading { animation: chapter-title-arrive 900ms cubic-bezier(.2, .72, .2, 1) both; }
+.letter-chapter.is-entering .letter-paper { animation: letter-arrive 1350ms cubic-bezier(.2, .72, .2, 1) 160ms both; }
 .letter-chapter.is-entering .letter-next-intro,
-.letter-chapter.is-entering .letter-next { animation: reveal-in 700ms cubic-bezier(.2, .72, .2, 1) 350ms both; }
-
-@keyframes halo-breathe {
-  0%, 100% { opacity: .65; transform: scale(.97); }
-  50% { opacity: 1; transform: scale(1.04); }
-}
-
-@keyframes star-glimmer {
-  0%, 100% { opacity: .3; transform: scale(.75); }
-  50% { opacity: .95; transform: scale(1.25); }
-}
+.letter-chapter.is-entering .letter-next { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 430ms both; }
+.letter-chapter.is-entering .letter-next-intro { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 330ms both; }
+.memories-gallery.is-entering .memories-title { animation: chapter-title-arrive 850ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.memories-gallery.is-entering .gallery-frame { animation: gallery-arrive 900ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
+.memories-gallery.is-entering .gallery-controls { animation: chapter-title-arrive 750ms cubic-bezier(.2, .72, .2, 1) 360ms both; }
+.memories-gallery.is-entering .music-entry { animation: reveal-in 750ms cubic-bezier(.2, .72, .2, 1) 420ms both; }
+.music-chapter.is-entering .music-title { animation: chapter-title-arrive 850ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.music-chapter.is-entering .music-intro { animation: reveal-in 750ms cubic-bezier(.2, .72, .2, 1) 220ms both; }
+.music-chapter.is-entering .music-player { animation: gallery-arrive 1050ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
+.music-chapter.is-entering .music-next-intro,
+.music-chapter.is-entering .proposal-entry { animation: reveal-in 800ms cubic-bezier(.2, .72, .2, 1) 400ms both; }
+.proposal-chapter.is-entering .proposal-title { animation: chapter-title-arrive 850ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.proposal-chapter.is-entering .proposal-intro,
+.proposal-chapter.is-entering .proposal-envelope-stage { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 260ms both; }
+.proposal-envelope-stage.is-opening .envelope__flap { animation: flap-open 1050ms cubic-bezier(.2, .7, .2, 1) forwards; }
+.proposal-envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+.proposal-envelope-stage.is-opening .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+.proposal-envelope-stage.is-opening .envelope__shadow { transform: scale(.94); opacity: .72; }
+.proposal-envelope-stage.is-open .envelope__flap { transform: rotateX(180deg); opacity: 0; }
+.proposal-envelope-stage.is-open .envelope__paper { transform: translateY(-48%); }
+.proposal-envelope-stage.is-open .envelope__seal { opacity: 0; }
+.gallery-viewport.is-arriving { animation: memory-arrive 650ms cubic-bezier(.2, .72, .2, 1) both; }
 
 @keyframes flap-open {
   0% { transform: rotateX(0); }
@@ -35,6 +46,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes chapter-dissolve {
+  from { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+  to { opacity: 0; filter: blur(5px); transform: translateY(-10px) scale(.985); }
+}
+
 @keyframes chapter-title-arrive {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -45,8 +61,30 @@
   to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
 }
 
+@keyframes gallery-arrive {
+  from { opacity: 0; transform: translateY(18px) scale(.992); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes memory-arrive {
+  from { opacity: 0; transform: translateX(.55rem); filter: blur(2px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@keyframes music-pulse {
+  from { transform: scaleY(.42); opacity: .68; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes music-halo {
+  from { box-shadow: 0 0 36px rgb(145 184 216 / 10%), inset 0 0 26px rgb(145 184 216 / 6%); transform: translateX(-50%) scale(.96); }
+  to { box-shadow: 0 0 55px rgb(145 184 216 / 22%), inset 0 0 45px rgb(145 184 216 / 13%); transform: translateX(-50%) scale(1.035); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .envelope-stage.is-opening .envelope__flap { animation: none; transform: rotateX(-180deg); opacity: 0; }
   .envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+  .proposal-envelope-stage.is-opening .envelope__flap { animation: none; transform: rotateX(-180deg); opacity: 0; }
+  .proposal-envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
 }

@@ -1,6 +1,6 @@
 # Rainy Nights — A Little Piece of My Heart
 
-A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. The current implementation includes the Phase 1 rainy-night opening and envelope, followed by the Phase 2 birthday letter.
+A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, and a local music chapter. Gallery captions are temporary placeholders pending owner copy.
 
 ## Run locally
 
@@ -12,19 +12,22 @@ Open the project folder in Visual Studio Code and use a local static server (for
 index.html
 css/
   style.css         Shared design tokens, layout, envelope, and responsive styling
-  animations.css    Opening interaction and reduced-motion behavior
+  animations.css    Chapter transitions and reduced-motion behavior
 js/
-  app.js            Phase 1 interaction state and transition
-  navigation.js     Reserved existing file; not used in Phase 1
-  gallery.js        Reserved existing file; not used in Phase 1
-  music.js          Reserved existing file; not used in Phase 1
-  proposal.js       Reserved existing file; not used in Phase 1
+  app.js            Envelope, letter, gallery, and music chapter transitions
+  navigation.js     Reserved; not used yet
+  gallery.js        Phase 3 selected media, navigation, and playback controls
+  music.js          Local audio playback, seeking, progress, and errors
+  proposal.js       Reserved; not used yet
 assets/
+  rain-window.svg  Custom moonlit rain-window scene used as the ambient backdrop
   images/           Existing personal photos and videos
   audio/            Existing audio track
 ```
 
-The existing media remains in place and is referenced using project-relative paths when introduced in a later approved phase. No external libraries, fonts, or media services are required by the current opening screen.
+Personal media remains in place and is served from project-relative paths. No external libraries, fonts, or media services are used.
+
+See [ASSET_INVENTORY.md](ASSET_INVENTORY.md) for media formats, dimensions, durations, and the current gallery selection.
 
 ## Deployment
 
