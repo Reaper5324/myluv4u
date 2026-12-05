@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10243d">
+    <meta name="description" content="A little birthday journey for Temoso.">
+    <title>Rainy Nights — A Little Piece of My Heart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="experience" id="experience" data-state="invitation">
+      <div class="night-sky" aria-hidden="true">
+        <span class="glow glow--one"></span>
+        <span class="glow glow--two"></span>
+        <span class="rain rain--one"></span>
+        <span class="rain rain--two"></span>
+        <span class="rain rain--three"></span>
+        <span class="rain rain--four"></span>
+        <span class="rain rain--five"></span>
+        <span class="rain rain--six"></span>
+        <span class="star star--one"></span>
+        <span class="star star--two"></span>
+        <span class="star star--three"></span>
+        <span class="star star--four"></span>
+        <span class="star star--five"></span>
+      </div>
+
+      <header class="masthead" aria-label="Rainy Nights">
+        <span class="masthead__mark" aria-hidden="true">R</span>
+        <span class="masthead__name">Rainy Nights</span>
+      </header>
+
+      <section class="opening" aria-labelledby="opening-title">
+        <div class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 01 <span class="chapter-marker__divider" aria-hidden="true">/</span> The invitation</div>
+        <p class="eyebrow"><span class="eyebrow__line"></span> A little birthday experience <span class="eyebrow__line"></span></p>
+        <h1 id="opening-title">For you, <em>Temoso.</em></h1>
+        <p class="opening__intro">A quiet little moment, made just for you.</p>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <button class="envelope" id="open-envelope" type="button" aria-label="Open your birthday invitation" aria-expanded="false" aria-controls="invitation-reveal">
+            <span class="envelope__shadow" aria-hidden="true"></span>
+            <span class="envelope__paper" aria-hidden="true"><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span><span class="envelope__paper-rule"></span></span>
+            <span class="envelope__body" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--left" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--right" aria-hidden="true"></span>
+            <span class="envelope__fold envelope__fold--bottom" aria-hidden="true"></span>
+            <span class="envelope__flap" aria-hidden="true"></span>
+            <span class="envelope__seal" aria-hidden="true"><span>R</span></span>
+            <span class="envelope__hint" aria-hidden="true">Open me</span>
+          </button>
+        </div>
+
+        <p class="open-prompt" id="open-prompt"><span class="open-prompt__sparkle" aria-hidden="true">✦</span> Click here to begin <span class="open-prompt__sparkle" aria-hidden="true">✦</span></p>
+
+        <div class="reveal" id="invitation-reveal" aria-live="polite" aria-atomic="true" hidden>
+          <p class="reveal__label">A temporary introduction</p>
+          <p class="reveal__message">A little birthday journey is waiting for you.</p>
+          <button class="continue-button" id="continue-button" type="button">Continue <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="checkpoint" id="phase-checkpoint" aria-live="polite" hidden>
+          <span class="checkpoint__star" aria-hidden="true">✦</span>
+          <p class="checkpoint__title" tabindex="-1">The next chapter awaits.</p>
+          <p class="checkpoint__copy">A letter is waiting for you.</p>
+          <button class="continue-button" id="letter-entry" type="button">Continue to your letter <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="letter-chapter" id="birthday-letter" aria-labelledby="letter-title" hidden>
+        <div class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 02 <span class="chapter-marker__divider" aria-hidden="true">/</span> A letter for you</div>
+        <p class="eyebrow"><span class="eyebrow__line"></span> Written for your day <span class="eyebrow__line"></span></p>
+        <h2 class="letter-heading" id="letter-title" tabindex="-1">A little piece of <em>my heart.</em></h2>
+        <article class="letter-paper" aria-label="Birthday letter">
+          <div class="letter-paper__ornament" aria-hidden="true"><span>✦</span></div>
+          <p class="letter-paper__date">09 December 2026</p>
+          <p class="letter-paper__title">To My Favourite Person ❤️</p>
+          <div class="letter-copy" id="letter-copy">
+            <p>Happy Birthday, Temoso.</p>
+            <p>If I could have one wish today, it would be to be right there beside you, seeing your smile, holding you close and making sure you feel just how special you are to me.</p>
+            <p>Unfortunately, distance has other plans for us today, but I didn't want that to stop me from making this day a little more special for you. So I made you this little experience — something you can take your time exploring, something made with love, and something that reminds you that even when I'm not physically beside you, you're always in my thoughts.</p>
+            <p>I hope this new chapter of your life brings you happiness, peace, growth and countless reasons to smile. I hope you continue becoming everything you've ever dreamed of being. You deserve beautiful things, genuine happiness and a love that makes you feel appreciated every single day.</p>
+            <p>I may not have everything figured out, and I may not always find the perfect words, but one thing I never want you to doubt is that you mean so much to me.</p>
+            <p>Thank you for being you. Thank you for being part of my life and for giving me someone whose birthday I get to celebrate with a full heart.</p>
+            <p>Today is about you. Enjoy every moment, smile a little more, and remember that somewhere, someone is wishing he could be there to celebrate with you.</p>
+            <p>Happy Birthday, my love.</p>
+            <p>With all my heart,<br>Yours ❤️</p>
+            <p>But before this little journey ends, I have something else I'd love to show you...</p>
+          </div>
+          <span class="letter-paper__seal" aria-hidden="true">R</span>
+        </article>
+        <p class="letter-next-intro">When you’re ready, there’s another page to turn.</p>
+        <button class="continue-button letter-next" id="memories-entry" type="button">Click here to take a trip down memory lane. <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="memories-gate" id="memories-gate" aria-labelledby="memories-gate-title" hidden>
+        <span class="checkpoint__star" aria-hidden="true">✦</span>
+        <p class="chapter-marker"><span class="chapter-marker__light" aria-hidden="true"></span> Chapter 03 <span class="chapter-marker__divider" aria-hidden="true">/</span> Memory lane</p>
+        <h2 class="memories-gate__title" id="memories-gate-title" tabindex="-1">A trip down memory lane awaits.</h2>
+        <p class="checkpoint__copy">The next page is still being prepared.</p>
+      </section>
+
+      <footer class="footer-note"><span class="footer-note__dot" aria-hidden="true"></span> Made with love, for your birthday <span class="footer-note__dot" aria-hidden="true"></span></footer>
+    </main>
+  </body>
+</html>

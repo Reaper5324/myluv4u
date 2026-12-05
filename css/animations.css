@@ -1,0 +1,52 @@
+.envelope-stage.is-opening .envelope__flap { animation: flap-open 900ms cubic-bezier(.2, .7, .2, 1) forwards; }
+.envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+.envelope-stage.is-opening .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+.envelope-stage.is-opening .envelope__shadow { transform: scale(.94); opacity: .72; }
+.envelope-stage.is-open .envelope__flap { transform: rotateX(180deg); opacity: 0; }
+.envelope-stage.is-open .envelope__paper { transform: translateY(-48%); }
+.envelope-stage.is-open .envelope__seal { opacity: 0; }
+.experience[data-state='checkpoint'] .opening__intro,
+.experience[data-state='checkpoint'] .envelope-stage,
+.experience[data-state='checkpoint'] .open-prompt,
+.experience[data-state='checkpoint'] .reveal { display: none; }
+.letter-chapter.is-entering .letter-heading { animation: chapter-title-arrive 700ms cubic-bezier(.2, .72, .2, 1) both; }
+.letter-chapter.is-entering .letter-paper { animation: letter-arrive 1100ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.letter-chapter.is-entering .letter-next-intro,
+.letter-chapter.is-entering .letter-next { animation: reveal-in 700ms cubic-bezier(.2, .72, .2, 1) 350ms both; }
+
+@keyframes halo-breathe {
+  0%, 100% { opacity: .65; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes star-glimmer {
+  0%, 100% { opacity: .3; transform: scale(.75); }
+  50% { opacity: .95; transform: scale(1.25); }
+}
+
+@keyframes flap-open {
+  0% { transform: rotateX(0); }
+  55% { transform: rotateX(-165deg); }
+  100% { transform: rotateX(-180deg); opacity: 0; }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chapter-title-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes letter-arrive {
+  from { opacity: 0; transform: translateY(28px) rotateX(2deg); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .envelope-stage.is-opening .envelope__flap { animation: none; transform: rotateX(-180deg); opacity: 0; }
+  .envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+}
