@@ -78,8 +78,7 @@ The website should feel like a personal journey through:
 2. A birthday letter.
 3. Our shared memories.
 4. A personal music experience.
-5. A genuine marriage proposal.
-6. A final birthday message.
+5. A final birthday message.
 
 The experience should progressively reveal its content. Each chapter should feel intentional and connected to the previous one.
 
@@ -386,7 +385,6 @@ opening
 birthday-letter
 memories
 music
-proposal
 closing
 ```
 
@@ -444,7 +442,7 @@ The scene should contain:
 
 The screen must immediately establish the mood.
 
-Do not expose the later birthday letter, memory gallery, music, or proposal on the initial screen.
+Do not expose the later birthday letter, memory gallery, music, or closing page on the initial screen.
 
 ## 1.2 Envelope design
 
@@ -715,67 +713,11 @@ Do not assume the file is a particular bitrate or duration without inspecting it
 
 ---
 
-# PHASE 5 — SECOND ENVELOPE AND MARRIAGE PROPOSAL
+# PHASE 5 ? PROPOSAL CHAPTER WITHDRAWN
 
-**Locked until Phase 4 is approved.**
+**Removed from the live experience at the owner?s request on 08 December 2026. Do not restore or display this chapter.**
 
-## Objective
-
-Create the emotional centre of the experience: a second envelope containing a genuine marriage proposal.
-
-This is not a joke or a fake proposal interaction.
-
-## Presentation
-
-After the music chapter, introduce a second envelope.
-
-It should be visually related to the first envelope while feeling like a distinct, more meaningful moment.
-
-The proposal content must remain hidden until the envelope is opened.
-
-## Interaction
-
-The sequence:
-
-1. Enter the proposal chapter.
-2. Present the second envelope.
-3. Allow the user to open it.
-4. Reveal the proposal.
-5. Present two choices: YES and NO.
-6. Record the selected choice within the current browser session.
-7. Transition to the final chapter.
-
-Both choices must work.
-
-The NO option must:
-- Remain visible.
-- Remain selectable.
-- Not move away.
-- Not become disabled.
-- Not trigger guilt or pressure.
-
-This is a genuine question and both responses must be respected.
-
-## Content
-
-I will provide:
-- The actual proposal wording.
-- The custom response for NO.
-
-Do not invent either.
-
-Do not display the proposal in earlier chapters.
-
-## Acceptance criteria
-
-- The second envelope opens correctly.
-- Proposal text is hidden until the reveal.
-- YES is functional.
-- NO is functional.
-- Both choices lead to the final chapter.
-- The selected response is handled consistently.
-- No coercive interaction exists.
-- Mobile and desktop layouts work.
+After the music chapter, the visitor proceeds directly to the closing birthday message.
 
 ---
 
@@ -787,7 +729,7 @@ Do not display the proposal in earlier chapters.
 
 Create a meaningful conclusion to the journey.
 
-Regardless of whether YES or NO is selected, the experience should end with a birthday message.
+The experience ends with the birthday message after the visitor continues from the music chapter.
 
 ## Content requirements
 
@@ -817,9 +759,7 @@ The user should clearly understand that the journey has ended.
 
 ## Acceptance criteria
 
-- The closing screen works after YES.
-- The closing screen works after NO.
-- The correct selected response is respected where relevant.
+- The closing screen follows the music chapter directly.
 - Birthday message is readable.
 - No broken transitions.
 - The experience has a clear ending.
@@ -851,16 +791,10 @@ Memories Gallery
 Rainy Nights Music
        |
        v
-Proposal Envelope
-       |
-       v
-YES / NO
-       |
-       v
 Closing Message
 ```
 
-Test both proposal outcomes independently.
+Confirm the music chapter continues directly to the closing message.
 
 ## Responsive testing
 

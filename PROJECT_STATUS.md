@@ -26,10 +26,8 @@ Phase 7 — Quality Assurance and Deployment (complete).
 - The website is branded `myluv4u`; the music player displays the song as “Rainy Nights.”
 - A visible “Listen to our song” button now leads from Memory Lane into the music chapter.
 - A custom music player displays the song as “Rainy Nights” and uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
-- The music chapter has an “Open the next envelope” button leading into the proposal chapter.
-- A distinct second envelope reveals the exact proposal supplied by the owner only after it is opened.
-- YES and NO have equal visual weight. Either triggers the same closing-chapter handoff event, without storing or transmitting the choice or showing a response or confirmation.
-- A final birthday chapter receives the same handoff after either choice, with a gentle halo reveal and the original envelope seal as its closing motif.
+- The music chapter has a “Go to your birthday message” button that leads directly to the final chapter.
+- The final birthday chapter appears after the music chapter, with a gentle halo reveal and the original envelope seal as its closing motif.
 - The final message uses the owner's exact wording, including the present-soon line and sign-off.
 - Full local media metadata is recorded in `ASSET_INVENTORY.md`.
 
@@ -45,7 +43,7 @@ Phase 7 — Quality Assurance and Deployment (complete).
 - `index.html` — Sequential chapters, corrected website branding and song title.
 - `css/style.css` — Design tokens, scene layout, envelope styling, and responsive rules.
 - `css/animations.css` — Envelope, letter, gallery transitions, and reduced-motion rules.
-- `js/app.js` — Guarded state transitions through the letter, gallery, music, proposal, and closing chapters.
+- `js/app.js` — Guarded state transitions through the letter, gallery, music, and closing chapters.
 - `js/gallery.js` — Selected media list, gallery display, controls, slide captions, and media error handling.
 - `js/music.js` — Music playback state, progress, seeking, and audio error handling.
 - `README.md` — Project overview, local run instructions, and structure.
@@ -97,7 +95,7 @@ VID-20261205-WA0092.mp4
 - The owner confirmed the corrected gallery display in their browser.
 - Edge browser flow verified the visible Memory Lane audio button, music chapter transition, no autoplay, audio play/pause, seeking to 2:00, duration display, and mobile layout without horizontal overflow. No JavaScript page errors occurred.
 - The owner confirmed the player works.
-- Edge browser flow on mobile verified both YES and NO paths reach the same closing chapter and display identical closing content. The proposal remained hidden until its envelope opened; at that point the earlier version kept the choice in tab session storage. Phase 7 removed this storage to meet the privacy requirement. No JavaScript page errors occurred. The NO path was also checked with reduced motion enabled.
+- Before the owner requested removal, Edge browser flow verified the proposal paths reached the same closing chapter. The proposal flow has since been removed from the live experience.
 
 ## Phase 2 details
 
@@ -126,16 +124,13 @@ VID-20261205-WA0092.mp4
 - The “Listen to our song” button is visible in Memory Lane throughout the gallery and fits on the initial mobile gallery view.
 - Playback remains paused until the listener starts it. The player reads the browser's duration metadata and reports load/playback errors with a recovery hint.
 
-## Phase 5 details
+## Phase 5 details (withdrawn)
 
-- The second envelope follows the song and uses the established envelope interaction with a deeper ocean-blue finish and a restrained antique-gold seal.
-- The proposal remains hidden until the envelope opens. Its text and paragraph breaks match the owner's supplied copy.
-- YES and NO remain equally styled and selectable. Both choices run the same dissolve and emit the same internal `rainy-nights:closing-enter` event. The selected choice is neither stored nor transmitted; no answer-specific message, popup, or confirmation appears.
-- The closing-chapter event is the Phase 5 handoff. The closing birthday screen itself is reserved for Phase 6.
+The proposal chapter was removed from the current website at the owner's request. The music chapter now leads directly to the final birthday message.
 
 ## Phase 6 details
 
-- The closing screen follows either proposal response, using the same title, message, and sign-off regardless of the saved choice.
+- The closing screen follows directly from the music chapter.
 - The owner's exact closing copy includes a birthday wish, the present-arriving-soon line, and a warm sign-off.
 - A subtle final glow and seal motif connect the last chapter to the opening envelope; motion follows reduced-motion preferences.
 - The closing heading receives focus and the final chapter has no further action, making the end of the journey clear.
@@ -145,15 +140,14 @@ VID-20261205-WA0092.mp4
 - Added Netlify browser-cache rules: HTML/CSS/JavaScript revalidate; personal images, videos, and audio cache for one day with stale-while-revalidate; the local SVG assets cache for one week.
 - Added a root publish configuration (`netlify.toml`) and a branded local favicon.
 - Deferred the 60 MB audio request until the visitor enters the song chapter; it is not downloaded on the opening screen.
-- Removed proposal-choice storage and response labels. YES and NO use the same transition; the choice is not stored in browser storage or sent to a server.
+- Removed the proposal chapter and connected the song's continue button directly to the closing birthday chapter.
 - Removed unreferenced empty JavaScript modules after confirming there were no imports or references.
 - Kept all original personal media intact. Netlify deployment was not attempted because its current guidance flags individual files above 10 MB as a delivery/deployment risk. The MP3 is about 60 MB and the largest video about 12 MB.
 
 ## Phase 7 checks
 
-- Full journey passed in headless Chrome, Edge, and Firefox. YES was exercised in Chrome and Firefox; NO was exercised in Edge. Both paths reached the same closing chapter.
+- Before the proposal was removed, full journeys passed in headless Chrome, Edge, and Firefox. The current direct music-to-closing transition has not yet been re-tested.
 - Chrome, Edge, and Firefox reported no uncaught JavaScript page errors and no failed required asset requests during the tested journeys. Browser-canceled requests while replacing media were expected.
-- Confirmed proposal text remains hidden until the second envelope opens, both response buttons work, and no choice value is in `sessionStorage` or `localStorage`.
 - Confirmed audio is not requested at initial load, loads on entering the song chapter, reports the expected ~42:54 duration, and does not autoplay. Play/pause passed in Chrome and Firefox; seeking to 2:00 passed in Chrome.
 - Checked all ten selected gallery assets in Chrome on mobile. Each loaded with valid intrinsic dimensions and stayed fully inside its frame; videos did not autoplay. First video playback and pause passed.
 - Checked for horizontal overflow at 320, 390, 768, and 1365 CSS pixels. No overflow was found in the tested layouts.
@@ -164,6 +158,12 @@ VID-20261205-WA0092.mp4
 
 - The 60 MB MP3 and 12 MB largest video need a Netlify preview deployment to verify acceptance and reliable media delivery; source media was not compressed or altered.
 - Verify configured cache headers and media seeking on the live preview before sharing.
+
+## Latest requested update
+
+- Removed the proposal chapter from `index.html`. The music chapter now offers one direct continue button to the last page, with the existing cinematic dissolve and reduced-motion handoff.
+- Removed proposal-only JavaScript and styling, updated the closing copy and chapter number, and aligned README and phase documentation.
+- This latest transition change has not yet been browser-tested.
 
 ## Next step
 

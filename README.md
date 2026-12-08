@@ -1,6 +1,6 @@
 # myluv4u — A Little Piece of My Heart
 
-A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, a local music chapter, a second envelope with the owner-provided proposal, and a closing birthday message. The ten selected gallery slides carry short, affectionate captions.
+A small, sequential birthday experience for Temoso, built with semantic HTML, CSS, and vanilla JavaScript. It includes the rainy-night opening and envelope, the birthday letter, a one-at-a-time memories gallery, a local music chapter, and a closing birthday message reached directly from the song. The ten selected gallery slides carry short, affectionate captions.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ css/
   style.css         Shared design tokens, layout, envelope, and responsive styling
   animations.css    Chapter transitions and reduced-motion behavior
 js/
-  app.js            Envelope, letter, gallery, music, proposal, and closing transitions
+  app.js            Envelope, letter, gallery, music, and closing transitions
   gallery.js        Phase 3 selected media, navigation, and playback controls
   music.js          Local audio playback, seeking, progress, and errors
 assets/
@@ -26,7 +26,7 @@ _headers            Browser caching and revalidation rules for Netlify
 netlify.toml        Netlify publish-directory configuration
 ```
 
-Personal media remains in place and is served from project-relative paths. No external libraries, fonts, or media services are used. The proposal choice stays within the current interaction: it is neither stored nor transmitted.
+Personal media remains in place and is served from project-relative paths. No external libraries, fonts, or media services are used. The music chapter leads directly to the final birthday message.
 
 See [ASSET_INVENTORY.md](ASSET_INVENTORY.md) for media formats, dimensions, durations, and the current gallery selection.
 
@@ -45,7 +45,7 @@ For a Git-connected site, select the repository root as the base directory, leav
 ### After deploying
 
 - Open the deploy URL on desktop and mobile and complete the full journey.
-- Verify both proposal choices reach the same closing message.
+- Continue from the song and confirm the final birthday message opens directly.
 - Play and seek the song, and play at least one gallery video.
 - Check the browser console and network panel for missing files or failed range requests.
 - Confirm that HTML/CSS/JavaScript revalidate and media responses carry the configured cache headers.

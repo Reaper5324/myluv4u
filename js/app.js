@@ -11,13 +11,6 @@
   const galleryTitle = document.querySelector('#memories-title');
   const musicChapter = document.querySelector('#music-chapter');
   const musicTitle = document.querySelector('#music-title');
-  const proposalEntry = document.querySelector('#proposal-entry');
-  const proposalChapter = document.querySelector('#proposal-chapter');
-  const proposalTitle = document.querySelector('#proposal-title');
-  const proposalEnvelopeStage = document.querySelector('#proposal-envelope-stage');
-  const proposalEnvelopeButton = document.querySelector('#open-proposal-envelope');
-  const proposalEnvelopeFlap = proposalEnvelopeStage.querySelector('.envelope__flap');
-  const proposalReveal = document.querySelector('#proposal-reveal');
   const closingChapter = document.querySelector('#closing-chapter');
   const closingTitle = document.querySelector('#closing-title');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,66 +95,22 @@
     musicTitle.focus({ preventScroll: true });
   }
 
-  function enterProposalChapter() {
+  function enterClosingChapter() {
     if (state !== 'music') return;
-    state = 'proposal-transitioning';
-    experience.dataset.state = state;
-    if (reducedMotion.matches) {
-      revealProposalChapter();
-      return;
-    }
-    musicChapter.classList.add('is-leaving');
-  }
-
-  function revealProposalChapter() {
-    if (state !== 'proposal-transitioning') return;
-    state = 'proposal';
-    experience.dataset.state = state;
-    musicChapter.hidden = true;
-    proposalChapter.hidden = false;
-    proposalChapter.classList.add('is-entering');
-    proposalTitle.focus({ preventScroll: true });
-  }
-
-  function revealProposal() {
-    if (state !== 'proposal-opening') return;
-    state = 'proposal-revealed';
-    experience.dataset.state = state;
-    proposalEnvelopeStage.classList.add('is-open');
-    proposalReveal.hidden = false;
-    document.querySelector('#proposal-copy').focus({ preventScroll: true });
-  }
-
-  function openProposalEnvelope() {
-    if (state !== 'proposal') return;
-    state = 'proposal-opening';
-    experience.dataset.state = state;
-    proposalEnvelopeButton.disabled = true;
-    proposalEnvelopeButton.setAttribute('aria-expanded', 'true');
-    if (reducedMotion.matches) {
-      revealProposal();
-      return;
-    }
-    proposalEnvelopeStage.classList.add('is-opening');
-  }
-
-  function chooseProposalResponse() {
-    if (state !== 'proposal-revealed') return;
     state = 'closing-transitioning';
     experience.dataset.state = state;
-
     if (reducedMotion.matches) {
       finishClosingHandoff();
       return;
     }
-    proposalChapter.classList.add('is-leaving');
+    musicChapter.classList.add('is-leaving');
   }
 
   function finishClosingHandoff() {
     if (state !== 'closing-transitioning') return;
     state = 'closing';
     experience.dataset.state = state;
-    proposalChapter.hidden = true;
+    musicChapter.hidden = true;
     window.dispatchEvent(new Event('rainy-nights:closing-enter'));
   }
 
@@ -196,25 +145,12 @@
 
   musicChapter.addEventListener('animationend', (event) => {
     if (event.target !== musicChapter || event.animationName !== 'chapter-dissolve') return;
-    revealProposalChapter();
-  });
-
-  proposalEnvelopeFlap.addEventListener('animationend', (event) => {
-    if (event.animationName !== 'flap-open') return;
-    revealProposal();
+    finishClosingHandoff();
   });
 
   envelopeButton.addEventListener('click', openEnvelope);
   memoriesEntry.addEventListener('click', enterMemoriesGallery);
   window.addEventListener('rainy-nights:music-enter', enterMusicChapter);
-  proposalEntry.addEventListener('click', enterProposalChapter);
-  proposalEnvelopeButton.addEventListener('click', openProposalEnvelope);
-  proposalReveal.querySelectorAll('.proposal-choice').forEach((choice) => {
-    choice.addEventListener('click', chooseProposalResponse);
-  });
-  proposalChapter.addEventListener('animationend', (event) => {
-    if (event.target !== proposalChapter || event.animationName !== 'chapter-dissolve') return;
-    finishClosingHandoff();
-  });
+  document.querySelector('#closing-entry').addEventListener('click', enterClosingChapter);
   window.addEventListener('rainy-nights:closing-enter', revealClosingChapter);
 })();
