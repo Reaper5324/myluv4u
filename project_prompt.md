@@ -78,7 +78,8 @@ The website should feel like a personal journey through:
 2. A birthday letter.
 3. Our shared memories.
 4. A personal music experience.
-5. A final birthday message.
+5. A genuine marriage proposal.
+6. A final birthday message.
 
 The experience should progressively reveal its content. Each chapter should feel intentional and connected to the previous one.
 
@@ -385,6 +386,7 @@ opening
 birthday-letter
 memories
 music
+proposal
 closing
 ```
 
@@ -713,11 +715,13 @@ Do not assume the file is a particular bitrate or duration without inspecting it
 
 ---
 
-# PHASE 5 ? PROPOSAL CHAPTER WITHDRAWN
+# PHASE 5 ? SECOND ENVELOPE AND MARRIAGE PROPOSAL
 
-**Removed from the live experience at the owner?s request on 08 December 2026. Do not restore or display this chapter.**
+**Restored at the owner's request on 09 December 2026.**
 
-After the music chapter, the visitor proceeds directly to the closing birthday message.
+Restore the owner-provided proposal copy in a second-envelope reveal after the song. Keep YES and NO equally functional; both lead to the same closing chapter. The selected answer is submitted to the `proposal-answer` Netlify Form and emailed to `maswikanengshaun@gmail.com`. The interface must disclose the email and Netlify Forms retention before she chooses.
+
+Netlify notification delivery requires a deployed site and an email notification configured for this form in the Netlify dashboard.
 
 ---
 
@@ -729,7 +733,7 @@ After the music chapter, the visitor proceeds directly to the closing birthday m
 
 Create a meaningful conclusion to the journey.
 
-The experience ends with the birthday message after the visitor continues from the music chapter.
+The experience ends with the birthday message after either proposal choice.
 
 ## Content requirements
 
@@ -759,7 +763,7 @@ The user should clearly understand that the journey has ended.
 
 ## Acceptance criteria
 
-- The closing screen follows the music chapter directly.
+- The closing screen follows both proposal choices with identical content.
 - Birthday message is readable.
 - No broken transitions.
 - The experience has a clear ending.
@@ -791,10 +795,16 @@ Memories Gallery
 Rainy Nights Music
        |
        v
+Proposal Envelope
+       |
+       v
+YES / NO
+       |
+       v
 Closing Message
 ```
 
-Confirm the music chapter continues directly to the closing message.
+Confirm the proposal form receives either answer and both paths reach the same closing message.
 
 ## Responsive testing
 

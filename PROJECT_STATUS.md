@@ -26,8 +26,8 @@ Phase 7 — Quality Assurance and Deployment (complete).
 - The website is branded `myluv4u`; the music player displays the song as “Rainy Nights.”
 - A visible “Listen to our song” button now leads from Memory Lane into the music chapter.
 - A custom music player displays the song as “Rainy Nights” and uses the local `RAINY NIGHTS II.mp3` file, with play/pause, seek, elapsed and total time, graceful loading/error status, and a download link. Audio does not autoplay.
-- The music chapter has a “Go to your birthday message” button that leads directly to the final chapter.
-- The final birthday chapter appears after the music chapter, with a gentle halo reveal and the original envelope seal as its closing motif.
+- The music chapter leads to the proposal chapter through the “Open the next envelope” button.
+- The final birthday chapter appears after either proposal response, with a gentle halo reveal and the original envelope seal as its closing motif.
 - The final message uses the owner's exact wording, including the present-soon line and sign-off.
 - Full local media metadata is recorded in `ASSET_INVENTORY.md`.
 
@@ -124,13 +124,15 @@ VID-20261205-WA0092.mp4
 - The “Listen to our song” button is visible in Memory Lane throughout the gallery and fits on the initial mobile gallery view.
 - Playback remains paused until the listener starts it. The player reads the browser's duration metadata and reports load/playback errors with a recovery hint.
 
-## Phase 5 details (withdrawn)
+## Phase 5 details (restored)
 
-The proposal chapter was removed from the current website at the owner's request. The music chapter now leads directly to the final birthday message.
+- Restored the exact owner-provided proposal copy in the second-envelope reveal.
+- Both answer buttons emit the same closing transition. The chosen value is submitted to the `proposal-answer` Netlify Form.
+- The proposal page discloses that the answer is submitted to Netlify Forms and stored there; email notifications must be configured for Shaun's address.
 
 ## Phase 6 details
 
-- The closing screen follows directly from the music chapter.
+- The closing screen follows both proposal answers with identical content.
 - The owner's exact closing copy includes a birthday wish, the present-arriving-soon line, and a warm sign-off.
 - A subtle final glow and seal motif connect the last chapter to the opening envelope; motion follows reduced-motion preferences.
 - The closing heading receives focus and the final chapter has no further action, making the end of the journey clear.
@@ -140,13 +142,13 @@ The proposal chapter was removed from the current website at the owner's request
 - Added Netlify browser-cache rules: HTML/CSS/JavaScript revalidate; personal images, videos, and audio cache for one day with stale-while-revalidate; the local SVG assets cache for one week.
 - Added a root publish configuration (`netlify.toml`) and a branded local favicon.
 - Deferred the 60 MB audio request until the visitor enters the song chapter; it is not downloaded on the opening screen.
-- Removed the proposal chapter and connected the song's continue button directly to the closing birthday chapter.
+- The proposal chapter was removed at the owner's request, then restored on 09 December 2026 with Netlify Forms answer submission.
 - Removed unreferenced empty JavaScript modules after confirming there were no imports or references.
 - Kept all original personal media intact. Netlify deployment was not attempted because its current guidance flags individual files above 10 MB as a delivery/deployment risk. The MP3 is about 60 MB and the largest video about 12 MB.
 
 ## Phase 7 checks
 
-- Before the proposal was removed, full journeys passed in headless Chrome, Edge, and Firefox. The current direct music-to-closing transition has not yet been re-tested.
+- Full journeys in Chrome, Edge, and Firefox were verified before the latest proposal removal/restoration edits. The restored proposal and email submission flow have not yet been browser-tested.
 - Chrome, Edge, and Firefox reported no uncaught JavaScript page errors and no failed required asset requests during the tested journeys. Browser-canceled requests while replacing media were expected.
 - Confirmed audio is not requested at initial load, loads on entering the song chapter, reports the expected ~42:54 duration, and does not autoplay. Play/pause passed in Chrome and Firefox; seeking to 2:00 passed in Chrome.
 - Checked all ten selected gallery assets in Chrome on mobile. Each loaded with valid intrinsic dimensions and stayed fully inside its frame; videos did not autoplay. First video playback and pause passed.
@@ -159,12 +161,14 @@ The proposal chapter was removed from the current website at the owner's request
 - The 60 MB MP3 and 12 MB largest video need a Netlify preview deployment to verify acceptance and reliable media delivery; source media was not compressed or altered.
 - Verify configured cache headers and media seeking on the live preview before sharing.
 
-## Latest requested update
+## Latest requested update (09 December 2026)
 
-- Removed the proposal chapter from `index.html`. The music chapter now offers one direct continue button to the last page, with the existing cinematic dissolve and reduced-motion handoff.
-- Removed proposal-only JavaScript and styling, updated the closing copy and chapter number, and aligned README and phase documentation.
-- This latest transition change has not yet been browser-tested.
+- Restored the proposal page and its second-envelope reveal using the owner-provided wording.
+- Added equal YES and NO buttons. Either choice emits the same closing transition.
+- Added a disclosed Netlify Forms submission for the selected answer. The submission is retained by Netlify Forms.
+- The Netlify Form submission is wired. Email delivery still needs a deployed site and a notification for `proposal-answer` addressed to `maswikanengshaun@gmail.com`.
+- The restored journey has not yet been browser-tested. Netlify CLI and linked-site credentials are not present here, so I could not configure the dashboard notification or deploy it.
 
 ## Next step
 
-All seven specified development phases are complete. Remaining work is deployment verification once the owner chooses how to handle Netlify's large-media limits.
+All seven specified development phases are complete. Remaining work includes configuring the Netlify Forms email notification, previewing the proposal flow, and verifying media delivery.

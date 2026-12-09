@@ -11,6 +11,14 @@
   const galleryTitle = document.querySelector('#memories-title');
   const musicChapter = document.querySelector('#music-chapter');
   const musicTitle = document.querySelector('#music-title');
+  const proposalEntry = document.querySelector('#proposal-entry');
+  const proposalChapter = document.querySelector('#proposal-chapter');
+  const proposalTitle = document.querySelector('#proposal-title');
+  const proposalEnvelopeStage = document.querySelector('#proposal-envelope-stage');
+  const proposalEnvelopeButton = document.querySelector('#open-proposal-envelope');
+  const proposalEnvelopeFlap = proposalEnvelopeStage.querySelector('.envelope__flap');
+  const proposalReveal = document.querySelector('#proposal-reveal');
+  const proposalAnswerForm = document.querySelector('form[name="proposal-answer"]');
   const closingChapter = document.querySelector('#closing-chapter');
   const closingTitle = document.querySelector('#closing-title');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,22 +103,83 @@
     musicTitle.focus({ preventScroll: true });
   }
 
-  function enterClosingChapter() {
+  function enterProposalChapter() {
     if (state !== 'music') return;
+    state = 'proposal-transitioning';
+    experience.dataset.state = state;
+    if (reducedMotion.matches) {
+      revealProposalChapter();
+      return;
+    }
+    musicChapter.classList.add('is-leaving');
+  }
+
+  function revealProposalChapter() {
+    if (state !== 'proposal-transitioning') return;
+    state = 'proposal';
+    experience.dataset.state = state;
+    musicChapter.hidden = true;
+    proposalChapter.hidden = false;
+    proposalChapter.classList.add('is-entering');
+    proposalTitle.focus({ preventScroll: true });
+  }
+
+  function revealProposal() {
+    if (state !== 'proposal-opening') return;
+    state = 'proposal-revealed';
+    experience.dataset.state = state;
+    proposalEnvelopeStage.classList.add('is-open');
+    proposalReveal.hidden = false;
+    document.querySelector('#proposal-copy').focus({ preventScroll: true });
+  }
+
+  function openProposalEnvelope() {
+    if (state !== 'proposal') return;
+    state = 'proposal-opening';
+    experience.dataset.state = state;
+    proposalEnvelopeButton.disabled = true;
+    proposalEnvelopeButton.setAttribute('aria-expanded', 'true');
+    if (reducedMotion.matches) {
+      revealProposal();
+      return;
+    }
+    proposalEnvelopeStage.classList.add('is-opening');
+  }
+
+  function chooseProposalResponse(event) {
+    if (state !== 'proposal-revealed') return;
     state = 'closing-transitioning';
     experience.dataset.state = state;
+    window.dispatchEvent(new CustomEvent('rainy-nights:proposal-answer', {
+      detail: { answer: event.currentTarget.dataset.proposalResponse },
+    }));
     if (reducedMotion.matches) {
       finishClosingHandoff();
       return;
     }
-    musicChapter.classList.add('is-leaving');
+    proposalChapter.classList.add('is-leaving');
+  }
+
+  function submitProposalAnswer(event) {
+    const answer = event.detail?.answer;
+    if (!['yes', 'no'].includes(answer)) return;
+
+    const fields = new FormData(proposalAnswerForm);
+    fields.set('answer', answer.toUpperCase());
+    const body = new URLSearchParams(fields).toString();
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
+      keepalive: true,
+    }).catch(() => {});
   }
 
   function finishClosingHandoff() {
     if (state !== 'closing-transitioning') return;
     state = 'closing';
     experience.dataset.state = state;
-    musicChapter.hidden = true;
+    proposalChapter.hidden = true;
     window.dispatchEvent(new Event('rainy-nights:closing-enter'));
   }
 
@@ -145,12 +214,26 @@
 
   musicChapter.addEventListener('animationend', (event) => {
     if (event.target !== musicChapter || event.animationName !== 'chapter-dissolve') return;
-    finishClosingHandoff();
+    revealProposalChapter();
+  });
+
+  proposalEnvelopeFlap.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'flap-open') return;
+    revealProposal();
   });
 
   envelopeButton.addEventListener('click', openEnvelope);
   memoriesEntry.addEventListener('click', enterMemoriesGallery);
   window.addEventListener('rainy-nights:music-enter', enterMusicChapter);
-  document.querySelector('#closing-entry').addEventListener('click', enterClosingChapter);
+  proposalEntry.addEventListener('click', enterProposalChapter);
+  proposalEnvelopeButton.addEventListener('click', openProposalEnvelope);
+  proposalReveal.querySelectorAll('.proposal-choice').forEach((choice) => {
+    choice.addEventListener('click', chooseProposalResponse);
+  });
+  proposalChapter.addEventListener('animationend', (event) => {
+    if (event.target !== proposalChapter || event.animationName !== 'chapter-dissolve') return;
+    finishClosingHandoff();
+  });
+  window.addEventListener('rainy-nights:proposal-answer', submitProposalAnswer);
   window.addEventListener('rainy-nights:closing-enter', revealClosingChapter);
 })();

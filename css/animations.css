@@ -8,7 +8,8 @@
 .opening.is-leaving,
 .letter-chapter.is-leaving,
 .memories-gallery.is-leaving,
-.music-chapter.is-leaving { pointer-events: none; animation: chapter-dissolve 680ms cubic-bezier(.3, 0, .6, 1) both; }
+.music-chapter.is-leaving,
+.proposal-chapter.is-leaving { pointer-events: none; animation: chapter-dissolve 680ms cubic-bezier(.3, 0, .6, 1) both; }
 .letter-chapter.is-entering .letter-paper { animation: letter-arrive 1350ms cubic-bezier(.2, .72, .2, 1) 160ms both; }
 .letter-chapter.is-entering .letter-next-intro,
 .letter-chapter.is-entering .letter-next { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 430ms both; }
@@ -21,10 +22,21 @@
 .music-chapter.is-entering .music-intro { animation: reveal-in 750ms cubic-bezier(.2, .72, .2, 1) 220ms both; }
 .music-chapter.is-entering .music-player { animation: gallery-arrive 1050ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
 .music-chapter.is-entering .music-next-intro,
-.music-chapter.is-entering .music-closing-entry { animation: reveal-in 800ms cubic-bezier(.2, .72, .2, 1) 400ms both; }
+.music-chapter.is-entering .proposal-entry { animation: reveal-in 800ms cubic-bezier(.2, .72, .2, 1) 400ms both; }
+.proposal-chapter.is-entering .proposal-title { animation: chapter-title-arrive 850ms cubic-bezier(.2, .72, .2, 1) 100ms both; }
+.proposal-chapter.is-entering .proposal-intro { animation: reveal-in 850ms cubic-bezier(.2, .72, .2, 1) 260ms both; }
+.proposal-chapter.is-entering .proposal-envelope-stage { animation: gallery-arrive 900ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
+.proposal-chapter.is-entering .proposal-reveal { animation: letter-arrive 900ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
 .closing-chapter.is-entering .closing-light { animation: closing-light-arrive 1450ms cubic-bezier(.2, .72, .2, 1) both; }
 .closing-chapter.is-entering .closing-title { animation: chapter-title-arrive 1050ms cubic-bezier(.2, .72, .2, 1) 180ms both; }
 .closing-chapter.is-entering .closing-message { animation: reveal-in 1150ms cubic-bezier(.2, .72, .2, 1) 420ms both; }
+.proposal-envelope-stage.is-opening .envelope__flap { animation: flap-open 1050ms cubic-bezier(.2, .7, .2, 1) forwards; }
+.proposal-envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+.proposal-envelope-stage.is-opening .envelope__seal { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+.proposal-envelope-stage.is-opening .envelope__shadow { transform: scale(.94); opacity: .72; }
+.proposal-envelope-stage.is-open .envelope__flap { transform: rotateX(180deg); opacity: 0; }
+.proposal-envelope-stage.is-open .envelope__paper { transform: translateY(-48%); }
+.proposal-envelope-stage.is-open .envelope__seal { opacity: 0; }
 .gallery-viewport.is-arriving { animation: memory-arrive 650ms cubic-bezier(.2, .72, .2, 1) both; }
 
 @keyframes flap-open {
@@ -82,4 +94,6 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .envelope-stage.is-opening .envelope__flap { animation: none; transform: rotateX(-180deg); opacity: 0; }
   .envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
+  .proposal-envelope-stage.is-opening .envelope__flap { animation: none; transform: rotateX(-180deg); opacity: 0; }
+  .proposal-envelope-stage.is-opening .envelope__paper { transform: translateY(-48%); }
 }
