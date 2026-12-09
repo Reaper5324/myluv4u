@@ -47,6 +47,7 @@ For a Git-connected site, select the repository root as the base directory, leav
 - Open the deploy URL on desktop and mobile and complete the full journey.
 - Open the second envelope and confirm the proposal appears.
 - Select either answer and confirm it reaches the closing message.
+- In Netlify, enable automatic form detection under **Forms > Form detection**, then redeploy so Netlify scans the form.
 - In Netlify, open **Forms > Submission notifications > Add notification**, select the `proposal-answer` form, and add `maswikanengshaun@gmail.com` as the email recipient. Confirm the address if Netlify requests it.
 - Play and seek the song, and play at least one gallery video.
 - Check the browser console and network panel for missing files or failed range requests.
